@@ -17,6 +17,9 @@ Durée prévue : une journée. Rien sur `main` avant le GO de Rémy. Formulaire 
 - [ ] Photos : sources 1 200 à 2 000 px, agrandies par Real-ESRGAN local (0 $) ; photos de rue des zones remplacées par des photos du métier du site
 - [ ] Contrôles : nettete, texte, footprint, audit-design 11-12, Lighthouse (3 mesures), captures 390/485/820/1440
 - [ ] Relecture à froid (1 sous-agent), compte rendu ✅/❌, GO
+- [x] Pied de page mobile en volets, centré, sans description (Rémy 03/12, 2ba5e50)
+- [x] Accueil mobile refait (Rémy 03/12 « c'est cata ») : bloc 1 photo + formulaire, prestations 2 par rangée, déroulé juste après, carte des 40 km (#R60), formulaire de fin ; 20 497 → 10 798 px au téléphone ; persona fictive retirée ; rayon 30 → 40 km dans les 15 zones
+- [x] Contrôles accueil sur 49bf613 : check-texte 794/800 CODE 0, audit-design AUCUN DÉFAUT, footprint CODE 0 (7 phrases d'articles réécrites), GSC 0 expression perdue, Lighthouse mobile 92 contre 94 en ligne (LCP 3,3 s contre 3,0 s, photo plein cadre)
 
 ### Recherches Search Console 90 j (02/09 au 01/12), 5 vues ou un clic, à retrouver au curl sur l'aperçu
 Totaux : accueil 3 clics / 82 vues ; prestations 1 / 409 ; zones 2 / 288.
