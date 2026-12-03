@@ -3,7 +3,7 @@
  *  site.config.ts, LE fichier unique qui pilote l'identité du site.
  * ─────────────────────────────────────────────────────────────────────────────
  *  Coeur du template « site local N+1 ». Pour déployer un nouveau site (autre
- *  métier / ville / locataire) : on édite CE fichier + le logo + content/*.json,
+ *  métier / ville / locataire) : on édite CE fichier + le logo + content/*.json,
  *  SANS toucher aux composants ni au SEO.
  *
  *  ⚠️ Garde-fous :
@@ -11,8 +11,8 @@
  *     CSS variables (canaux RGB) posées sur <html>, tailwind.config.ts les lit.
  *     Changer la palette d'un site N+1 = éditer ce bloc, rien d'autre.
  *   - `features.reviews=false` tant qu'il n'y a pas d'avis réels (aucun faux avis).
- *   - `legal` = gabarit paramétrable : NE PAS inventer SIREN / éditeur.
- *   - `showAddress=false` par défaut : pas d'`address` dans le schema tant que
+ *   - `legal` = gabarit paramétrable : NE PAS inventer SIREN / éditeur.
+ *   - `showAddress=false` par défaut : pas d'`address` dans le schema tant que
  *     Rémy n'a pas tranché (artisan mobile vs adresse physique exposée).
  *   - Tout ce qui est marqué DEMO attend une donnée réelle de Rémy.
  */
@@ -20,9 +20,9 @@
 /**
  * Atelier de l'entreprise (Rémy, 22/11/2026), affiché sur la page contact près du
  * formulaire et dans le pied de page, JAMAIS au bloc 1 ni dans les données structurées.
- * Rue sans numéro, ville. Note et avis Google : null tant qu'ils ne sont pas relevés ;
+ * Rue sans numéro, ville. Note et avis Google : null tant qu'ils ne sont pas relevés ;
  * relus à chaque mise à jour, ils ne s'affichent qu'à 4,5 et 15 avis au moins.
- * Le partenaire part : `ATELIER = null`, le jour même. Plus rien ne s'affiche nulle part.
+ * Le partenaire part : `ATELIER = null`, le jour même. Plus rien ne s'affiche nulle part.
  */
 type Atelier = {
   rue: string
@@ -63,11 +63,11 @@ export const siteConfig = {
 
   /**
    * Palette du site. Quatre familles, chacune avec ses échelles :
-   *  - `ink`    : fonds sombres, prune graphite (nuit bourguignonne, sections sombres)
-   *  - `sand`   : neutres clairs, écho à la pierre calcaire de Comblanchien
-   *  - `brand`  : cuivre (le conducteur du métier : structure, icônes, liens, chrome)
-   *  - `accent` : carmin électrique (URGENCE et action seules : CTA, eyebrow, point vivant)
-   * Règle de composition : `brand` porte la structure, `accent` ne sert qu'à l'action.
+   *  - `ink`    : fonds sombres, prune graphite (nuit bourguignonne, sections sombres)
+   *  - `sand`   : neutres clairs, écho à la pierre calcaire de Comblanchien
+   *  - `brand`  : cuivre (le conducteur du métier : structure, icônes, liens, chrome)
+   *  - `accent` : carmin électrique (URGENCE et action seules : CTA, eyebrow, point vivant)
+   * Règle de composition : `brand` porte la structure, `accent` ne sert qu'à l'action.
    * Identité volontairement distincte des autres sites du portefeuille (teal/vermillon
    * à Metz, navy/ambre à Annecy, bleu/orange à Angers).
    */
@@ -142,7 +142,7 @@ export const siteConfig = {
 
   /* ── SEO global ── */
   seo: {
-    // NB : basculer sur le domaine final quand Rémy l'a acheté. Preview = URL Vercel.
+    // NB : basculer sur le domaine final quand Rémy l'a acheté. Preview = URL Vercel.
     canonicalBase: 'https://www.sos-electricien-dijon.fr',
     defaultOgImage: '/og.jpg',
     locale: 'fr_FR',
@@ -176,7 +176,7 @@ export const siteConfig = {
     // DEMO – texte à valider avec le loueur
     body: [
       "SOS Électricien Dijon intervient chez les particuliers et dans les locaux professionnels, à Dijon et dans les communes de la métropole.",
-      "Disjoncteur qui saute, prise qui chauffe, pièce sans courant, odeur de brûlé : nous traitons l'urgence, puis nous remontons à la cause.",
+      "Disjoncteur qui saute, prise qui chauffe, pièce sans courant, odeur de brûlé : nous traitons l'urgence, puis nous remontons à la cause.",
       "Nous faisons de l'électricité, et rien d'autre. Le prix est annoncé avant, et chaque chantier finit par un contrôle sous tension.",
     ],
     highlight: 'Aucune remise sous tension sans contrôle',
@@ -195,7 +195,7 @@ export const siteConfig = {
       icon: 'shield',
       step: '02',
       title: 'Mise en sécurité',
-      desc: "Seul le circuit en cause est coupé : le reste de la maison garde le courant.",
+      desc: "Seul le circuit en cause est coupé : le reste de la maison garde le courant.",
       duration: 'Dès l\'arrivée',
     },
     {
@@ -215,7 +215,7 @@ export const siteConfig = {
   ],
 
   /**
-   * Chiffres affichés. Règle : uniquement des données vérifiables sur le site lui-même
+   * Chiffres affichés. Règle : uniquement des données vérifiables sur le site lui-même
    * (disponibilité annoncée, rayon d'intervention, nombre de prestations et de communes).
    * ⛔ Aucun chiffre d'activité inventé (interventions réalisées, années d'expérience).
    */
@@ -230,12 +230,12 @@ export const siteConfig = {
     {
       icon: 'shield',
       title: 'On cherche la cause, pas le bouton',
-      desc: "Un disjoncteur qui saute signale un défaut réel : nous le trouvons avant de réarmer.",
+      desc: "Un disjoncteur qui saute signale un défaut réel : nous le trouvons avant de réarmer.",
     },
     {
       icon: 'clock',
       title: 'Une ligne ouverte 7j/7',
-      desc: "Une coupure ne choisit pas son horaire : week-ends et jours fériés compris.",
+      desc: "Une coupure ne choisit pas son horaire : week-ends et jours fériés compris.",
     },
     {
       icon: 'euro',
@@ -253,7 +253,7 @@ export const siteConfig = {
   homeFaq: [
     {
       q: 'Combien coûte une intervention électrique à Dijon ?',
-      a: "Jour ou nuit, c'est le travail qui fixe le tarif : annoncé au téléphone, confirmé sur place avant de commencer.",
+      a: "Jour ou nuit, c'est le travail qui fixe le tarif : annoncé au téléphone, confirmé sur place avant de commencer.",
     },
     {
       q: 'Intervenez-vous en urgence le soir, le week-end et les jours fériés ?',
@@ -261,19 +261,19 @@ export const siteConfig = {
     },
     {
       q: 'Mon disjoncteur saute sans arrêt, qu\'est-ce que ça veut dire ?',
-      a: "Cela dépend de l'organe qui tombe. Un disjoncteur divisionnaire seul indique un défaut sur son circuit, souvent une surcharge ou un appareil défectueux branché dessus. Un interrupteur différentiel qui coupe toute une rangée signale une fuite de courant vers la terre : appareil humide, résistance de chauffe-eau percée, conducteur abîmé. Le disjoncteur général qui tombe pointe plutôt une surcharge globale ou un défaut en amont. Dans tous les cas, réarmer en boucle sans chercher use le matériel et laisse le vrai défaut en place.",
+      a: "Cela dépend de l'organe qui tombe. Un disjoncteur divisionnaire seul indique un défaut sur son circuit, souvent une surcharge ou un appareil défectueux branché dessus. Un interrupteur différentiel qui coupe toute une rangée signale une fuite de courant vers la terre : appareil humide, résistance de chauffe-eau percée, conducteur abîmé. Le disjoncteur général qui tombe pointe plutôt une surcharge globale ou un défaut en amont. Dans tous les cas, réarmer en boucle sans chercher use le matériel et laisse le vrai défaut en place.",
     },
     {
       q: 'La mise aux normes de mon installation est-elle obligatoire ?',
       a: "Il n'existe pas d'obligation générale de mettre à niveau une installation existante qui fonctionne. La norme NF C 15-100 s'impose au neuf et à la rénovation, et une attestation de conformité visée par le Consuel est exigée pour une mise en service après travaux importants. En revanche, en cas de vente, le diagnostic électrique est obligatoire pour une installation de plus de quinze ans, et en location, le logement doit répondre aux critères de décence, ce qui rend la reprise nécessaire quand l'installation présente un risque.",
     },
     {
-      q: 'Je n\'ai plus de courant du tout : panne chez moi ou coupure du réseau ?',
-      a: "Regardez d'abord si vos voisins immédiats sont touchés et si l'éclairage public fonctionne. Si tout le quartier est dans le noir, la coupure vient du réseau et se signale au service dépannage du distributeur, dont le numéro figure sur votre facture d'électricité. Si vous êtes le seul concerné, ouvrez le tableau : un organe abaissé indique une panne interne à votre installation. S'il n'y a rien d'abaissé et plus rien qui fonctionne, le problème se situe entre le compteur et le tableau, et là, il faut nous appeler.",
+      q: 'Je n\'ai plus de courant du tout : panne chez moi ou coupure du réseau ?',
+      a: "Regardez d'abord si vos voisins immédiats sont touchés et si l'éclairage public fonctionne. Si tout le quartier est dans le noir, la coupure vient du réseau et se signale au service dépannage du distributeur, dont le numéro figure sur votre facture d'électricité. Si vous êtes le seul concerné, ouvrez le tableau : un organe abaissé indique une panne interne à votre installation. S'il n'y a rien d'abaissé et plus rien qui fonctionne, le problème se situe entre le compteur et le tableau, et là, il faut nous appeler.",
     },
     {
       q: 'En location, qui paie la réparation électrique, le locataire ou le propriétaire ?',
-      a: "Le décret n° 87-712 place à la charge du locataire le menu entretien de l'installation : remplacement des interrupteurs, des prises, des ampoules, des fusibles, et le rétablissement d'un circuit après un simple déclenchement. Tout ce qui relève de la vétusté ou de la sécurité de l'installation elle-même, tableau hors d'âge, absence de mise à la terre, conducteurs dégradés, revient au propriétaire. Notre compte rendu d'intervention décrit ce qui a été trouvé, ce qui permet de trancher sans discussion.",
+      a: "Le décret n° 87-712 place à la charge du locataire le menu entretien de l'installation : remplacement des interrupteurs, des prises, des ampoules, des fusibles, et le rétablissement d'un circuit après un simple déclenchement. Tout ce qui relève de la vétusté ou de la sécurité de l'installation elle-même, tableau hors d'âge, absence de mise à la terre, conducteurs dégradés, revient au propriétaire. Notre compte rendu d'intervention décrit ce qui a été trouvé, ce qui permet de trancher sans discussion.",
     },
   ],
 
