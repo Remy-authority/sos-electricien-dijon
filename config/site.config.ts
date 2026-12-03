@@ -253,7 +253,7 @@ export const siteConfig = {
   homeFaq: [
     {
       q: 'Combien coûte une intervention électrique à Dijon ?',
-      a: "Un dimanche soir ou un mardi matin, c'est la nature du travail qui fixe le tarif. Nous l'annonçons au téléphone, puis le confirmons sur place avant de commencer.",
+      a: "Jour ou nuit, c'est le travail qui fixe le tarif : annoncé au téléphone, confirmé sur place avant de commencer.",
     },
     {
       q: 'Intervenez-vous en urgence le soir, le week-end et les jours fériés ?',
