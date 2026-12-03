@@ -17,6 +17,28 @@
  *   - Tout ce qui est marqué DEMO attend une donnée réelle de Rémy.
  */
 
+/**
+ * Atelier de l'entreprise (Rémy, 22/11/2026), affiché sur la page contact près du
+ * formulaire et dans le pied de page, JAMAIS au bloc 1 ni dans les données structurées.
+ * Rue sans numéro, ville. Note et avis Google : null tant qu'ils ne sont pas relevés ;
+ * relus à chaque mise à jour, ils ne s'affichent qu'à 4,5 et 15 avis au moins.
+ * Le partenaire part : `ATELIER = null`, le jour même. Plus rien ne s'affiche nulle part.
+ */
+type Atelier = {
+  rue: string
+  ville: string
+  note: number | null
+  avis: number | null
+  releveLe: string
+}
+const ATELIER: Atelier | null = {
+  rue: 'rue des Vignes',
+  ville: 'Fontaine-lès-Dijon',
+  note: null,
+  avis: null,
+  releveLe: '2026-12-03',
+}
+
 export type SiteConfig = typeof siteConfig
 
 export const siteConfig = {
@@ -255,6 +277,8 @@ export const siteConfig = {
   ],
 
   /* ── Légal (GABARIT, à compléter par Rémy avant prod) ── */
+  atelier: ATELIER,
+
   legal: {
     showAddress: false, // false => schema SANS address
     address: { street: '', postalCode: '21000', city: 'Dijon' },

@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Minus, Plus } from 'lucide-react'
 import { AnimatedSection } from '@/components/ui/AnimatedSection'
 import { EASE } from '@/lib/motion'
+import { splitParagraphs } from '@/lib/text'
 import type { FaqItem } from '@/lib/content'
 
 export function FaqAccordion({ items }: { items: FaqItem[] }) {
@@ -56,7 +57,12 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.3, ease: EASE }}
                 >
-                  <p className="px-6 pb-6 leading-relaxed text-sand-600 lg:px-8 lg:pb-8">{item.a}</p>
+                  <div className="space-y-3 px-6 pb-6 leading-relaxed text-sand-600 lg:px-8 lg:pb-8">
+                    {/* Réponse de plus de 45 mots : coupée entre deux phrases, aucun mot changé. */}
+                    {splitParagraphs(item.a).map((t) => (
+                      <p key={t.slice(0, 40)}>{t}</p>
+                    ))}
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>

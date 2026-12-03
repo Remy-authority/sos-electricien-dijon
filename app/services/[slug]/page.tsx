@@ -1,19 +1,19 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Image from 'next/image'
 import { notFound } from 'next/navigation'
-import { ArrowRight, Phone } from 'lucide-react'
 import { getRelatedArticles, getService, getServices, getZones } from '@/lib/content'
 import { buildMetadata, jsonLdScript, serviceJsonLd } from '@/lib/seo'
-import { siteConfig } from '@/config/site.config'
-import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
-import { Button } from '@/components/ui/Button'
+import { BLOC1_SERVICES, photoBloc1 } from '@/lib/bloc1'
+import { splitParagraphs } from '@/lib/text'
+import { HeroDePage } from '@/components/sections/HeroPage'
+import { CartesPrestations } from '@/components/sections/CartesPrestations'
+import { FormulaireFin } from '@/components/sections/FormulaireFin'
+import { Bandeau } from '@/components/ui/Bandeau'
 import { Faq } from '@/components/ui/Faq'
-import { CtaBanner } from '@/components/ui/CtaBanner'
 import { AnimatedSection } from '@/components/ui/AnimatedSection'
-import { ServiceIcon } from '@/components/ui/ServiceIcon'
 import { ServiceQuickFacts } from '@/components/ui/ServiceQuickFacts'
 import { ServiceBlock } from '@/components/ui/ServiceBlock'
+import { LiensCommunes } from '@/components/ui/LiensCommunes'
 
 // 100 % SSG : une page statique par prestation.
 export const dynamicParams = false
@@ -33,151 +33,107 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   })
 }
 
+/** Fonds alternés sous le bloc 1 : jamais deux bandeaux voisins de la même couleur. */
+const FONDS = ['bg-white', 'bg-sand-50'] as const
+
+/**
+ * Page de prestation (chantier « bloc 1 partout », 03/12/2026) : bloc 1 photo de la
+ * prestation entière + formulaire, réponse courte, blocs du texte MOT POUR MOT en
+ * bandeaux alternés (photo à côté du texte sur ordinateur), prestations liées en
+ * cartes fixes, communes, une seule FAQ, le formulaire de fin.
+ */
 export default function ServicePage({ params }: { params: { slug: string } }) {
   const service = getService(params.slug)
-  if (!service) notFound()
+  const bloc1 = BLOC1_SERVICES[params.slug]
+  if (!service || !bloc1) notFound()
 
   const related = getServices().filter((s) => service.relatedServices.includes(s.slug))
   const articles = getRelatedArticles(service.slug)
   const zones = getZones().slice(0, 6)
-  const firstImageIndex = service.blocks.findIndex((b) => b.image)
+  // Le bandeau de la réponse courte est en sand-50 : les blocs repartent en blanc.
+  const fondApresBlocs = FONDS[service.blocks.length % 2]
+  const fondCommunes = FONDS[(service.blocks.length + 1) % 2]
+  let photos = 0
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdScript(serviceJsonLd(service)) }}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(serviceJsonLd(service)) }} />
+
+      <HeroDePage
+        page={{
+          fil: [
+            { name: 'Accueil', path: '/' },
+            { name: 'Prestations', path: '/#prestations' },
+            { name: service.navTitle, path: `/services/${service.slug}` },
+          ],
+          titre: bloc1.titre,
+          phrase: bloc1.phrase,
+          photo: photoBloc1(service.slug, bloc1.alt),
+        }}
       />
 
-      <Breadcrumbs
-        items={[
-          { name: 'Accueil', path: '/' },
-          { name: 'Prestations', path: '/#prestations' },
-          { name: service.navTitle, path: `/services/${service.slug}` },
-        ]}
-      />
+      <Bandeau fond="bg-sand-50">
+        <AnimatedSection className="text-center lg:text-left">
+          {splitParagraphs(service.intro).map((t) => (
+            <p key={t.slice(0, 40)} className="!mt-0 text-lg text-ink-900 [&+p]:!mt-4">
+              {t}
+            </p>
+          ))}
+        </AnimatedSection>
+        <ServiceQuickFacts bullets={service.bullets} />
+      </Bandeau>
 
-      {/* En-tête sombre de la prestation */}
-      <section className="noise-overlay relative overflow-hidden bg-gradient-to-b from-ink-950 via-ink-900 to-ink-950 py-16 lg:py-20">
-        <div aria-hidden="true" className="bg-grid absolute inset-0" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12 lg:px-10">
-          <div className="lg:col-span-7">
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500/15 text-brand-300 ring-1 ring-brand-400/25">
-              <ServiceIcon icon={service.icon} className="h-6 w-6" />
-            </span>
-            <h1 className="mt-6 text-4xl leading-[1.1] text-sand-50 md:text-5xl">{service.h1}</h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-sand-200">{service.intro}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href={`tel:${siteConfig.phone}`} variant="accent" size="lg">
-                <Phone size={18} strokeWidth={2.5} />
-                {siteConfig.phoneDisplay}
-              </Button>
-              <Button href="/contact#formulaire" variant="ghost" size="lg">
-                Décrire ma situation
-                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-              </Button>
-            </div>
-          </div>
+      {service.blocks.map((b, i) => {
+        const fond = FONDS[i % 2]
+        if (!b.image) {
+          return (
+            <Bandeau key={b.heading} fond={fond}>
+              <ServiceBlock block={b} />
+            </Bandeau>
+          )
+        }
+        const cote = photos++ % 2 === 0 ? 'droite' : 'gauche'
+        return (
+          <Bandeau key={b.heading} fond={fond} large>
+            <ServiceBlock block={b} cote={cote} />
+          </Bandeau>
+        )
+      })}
 
-          {service.image && (
-            <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-panel border border-brand-400/20 shadow-card">
-                <Image
-                  src={service.image}
-                  alt={service.h1}
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 460px, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
+      <CartesPrestations id="prestations-liees" titre="Prestations liées" services={related} fond={fondApresBlocs} />
 
-      <article className="bg-sand-50 py-16 lg:py-24">
-        <div className="mx-auto max-w-3xl px-6 lg:px-10">
-          <ServiceQuickFacts bullets={service.bullets} />
-
-          <div className="prose-content mt-12 space-y-10">
-            {service.blocks.map((b, i) => (
-              <ServiceBlock key={b.heading} block={b} eager={i === firstImageIndex} />
-            ))}
-          </div>
-
-          {related.length > 0 && (
-            <AnimatedSection className="mt-16">
-              <h2 className="text-2xl">Prestations liées</h2>
-              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                {related.map((r) => (
-                  <li key={r.slug}>
-                    <Link
-                      href={`/services/${r.slug}`}
-                      className="group flex items-center gap-3 rounded-card border border-sand-200 bg-white p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-400/40 hover:shadow-card"
-                    >
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-600/10 text-brand-600">
-                        <ServiceIcon icon={r.icon} className="h-5 w-5" />
-                      </span>
-                      <span className="font-medium text-ink-900 group-hover:text-brand-700">
-                        {r.navTitle}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </AnimatedSection>
-          )}
-
-          <AnimatedSection className="mt-14">
-            <h2 className="text-2xl">Cette prestation, près de chez vous</h2>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {zones.map((z) => (
-                <li key={z.slug}>
+      <Bandeau fond={fondCommunes}>
+        <AnimatedSection>
+          <h2 className="!mt-0 text-center !text-2xl lg:!text-3xl">Cette prestation, près de chez vous</h2>
+          <LiensCommunes
+            liens={zones.map((z) => ({ name: z.name, href: `/zones/${z.slug}` }))}
+            tout={{ name: 'Toutes les communes', href: '/zones' }}
+          />
+        </AnimatedSection>
+        {articles.length > 0 && (
+          <AnimatedSection className="mt-10 text-center lg:text-left">
+            <h2 className="!mt-0 text-center !text-2xl lg:!text-3xl">À lire aussi</h2>
+            <ul className="mt-5 space-y-3">
+              {articles.map((a) => (
+                <li key={a.slug}>
                   <Link
-                    href={`/zones/${z.slug}`}
-                    className="inline-flex rounded-full border border-sand-300 bg-white px-4 py-2 text-sm text-sand-700 transition-colors hover:border-brand-500 hover:text-brand-700"
+                    href={`/conseils/${a.slug}`}
+                    className="font-medium text-brand-600 underline underline-offset-2 hover:text-brand-500"
                   >
-                    {z.name}
+                    {a.title}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/zones"
-                  className="inline-flex rounded-full border border-brand-600 bg-brand-600/5 px-4 py-2 text-sm font-medium text-brand-700 transition-colors hover:bg-brand-600/10"
-                >
-                  Toutes les communes
-                </Link>
-              </li>
             </ul>
           </AnimatedSection>
+        )}
+      </Bandeau>
 
-          {articles.length > 0 && (
-            <AnimatedSection className="mt-14 rounded-card border border-sand-200 bg-white p-8">
-              <h2 className="text-2xl">À lire aussi</h2>
-              <ul className="mt-4 space-y-2">
-                {articles.map((a) => (
-                  <li key={a.slug}>
-                    <Link
-                      href={`/conseils/${a.slug}`}
-                      className="font-medium text-brand-600 underline underline-offset-2 hover:text-brand-500"
-                    >
-                      {a.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </AnimatedSection>
-          )}
-        </div>
-      </article>
+      <Faq items={service.faq} eyebrow={service.navTitle} serre />
 
-      <Faq items={service.faq} eyebrow={service.navTitle} />
-
-      <CtaBanner
-        title={`${service.navTitle} à ${siteConfig.city} ?`}
-        subtitle="Appelez pour une estimation immédiate, ou décrivez la situation en ligne et nous vous rappelons."
+      <FormulaireFin
+        titre={`${service.navTitle} : décrivez la situation`}
+        sousTitre="Trois questions sur votre situation, puis nous vous rappelons avec un tarif et un créneau."
       />
     </>
   )

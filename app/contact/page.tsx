@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/layout/PageHeader'
 import { AnimatedSection } from '@/components/ui/AnimatedSection'
 import { Button } from '@/components/ui/Button'
 import { LeadForm } from '@/components/ui/LeadForm'
+import { atelier, texteAdresse, texteNote, RepereAtelier } from '@/components/ui/Atelier'
 import { CtaBanner } from '@/components/ui/CtaBanner'
 
 export const metadata: Metadata = buildMetadata({
@@ -91,6 +92,15 @@ export default function ContactPage() {
             <div id="formulaire" className="scroll-mt-28">
               <LeadForm />
             </div>
+            {atelier && (
+              <AnimatedSection className="mt-5 flex items-center justify-center gap-3 rounded-lg border border-sand-200 bg-white px-5 py-4 text-center lg:justify-start lg:text-left">
+                <RepereAtelier className="h-5 w-5 shrink-0 text-accent-500" />
+                <p className="text-sm text-ink-900">
+                  <span className="font-semibold">Notre atelier</span> · {texteAdresse()}
+                  {texteNote() && <span className="block text-sand-600">{texteNote()}</span>}
+                </p>
+              </AnimatedSection>
+            )}
           </div>
         </div>
       </section>

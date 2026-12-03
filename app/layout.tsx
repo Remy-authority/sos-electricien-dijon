@@ -4,7 +4,7 @@ import './globals.css'
 import { siteConfig } from '@/config/site.config'
 import { themeCssVars } from '@/lib/theme'
 import { buildMetadata, jsonLdScript, localBusinessJsonLd } from '@/lib/seo'
-import { getServices } from '@/lib/content'
+import { articleNouveauFormat, getArticles, getServices } from '@/lib/content'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { StickyCTA } from '@/components/layout/StickyCTA'
@@ -46,6 +46,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const services = getServices().map((s) => ({ slug: s.slug, navTitle: s.navTitle }))
+  // Articles au format #R89 : bloc 1 photo sombre, en-tête transparent comme sur l'accueil.
+  const articlesBloc1 = getArticles().filter(articleNouveauFormat).map((a) => a.slug)
 
   return (
     <html
@@ -66,7 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Aller au contenu
         </a>
-        <Header services={services} />
+        <Header services={services} articlesBloc1={articlesBloc1} />
         <main id="main">{children}</main>
         <Footer />
         <StickyCTA />

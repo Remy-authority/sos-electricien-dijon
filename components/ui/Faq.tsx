@@ -15,18 +15,21 @@ export function Faq({
   title,
   eyebrow = 'FAQ',
   subtitle,
+  serre = false,
 }: {
   items: FaqItem[]
   title?: ReactNode
   eyebrow?: string
   subtitle?: string
+  /** Pages de zone et de prestation : 48 px entre blocs au téléphone. */
+  serre?: boolean
 }) {
   if (!items?.length) return null
 
   return (
     <section
       id="faq"
-      className="relative bg-gradient-to-b from-sand-50 to-sand-100 py-24 lg:py-32"
+      className={`relative bg-gradient-to-b from-sand-50 to-sand-100 ${serre ? 'py-6 lg:py-24' : 'py-24 lg:py-32'}`}
       aria-labelledby="faq-title"
     >
       <script

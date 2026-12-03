@@ -6,6 +6,7 @@ import { MDXRemote } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
 import { Clock } from 'lucide-react'
 import {
+  articleNouveauFormat,
   getArticle,
   getArticles,
   getRelatedConseils,
@@ -20,6 +21,8 @@ import { CtaBanner } from '@/components/ui/CtaBanner'
 import { AnimatedSection } from '@/components/ui/AnimatedSection'
 import { ArticleImage } from '@/components/ui/ArticleImage'
 import { ServiceIcon } from '@/components/ui/ServiceIcon'
+import { ArticleHero } from '@/components/sections/ArticleHero'
+import { FormulaireArticle } from '@/components/sections/FormulaireArticle'
 
 export const dynamicParams = false
 
@@ -52,6 +55,18 @@ function formatDateFr(iso: string): string {
 }
 
 const mdxComponents = { img: ArticleImage }
+const mdxOptions = { mdxOptions: { remarkPlugins: [remarkGfm] } }
+
+/**
+ * Format #R89 : le texte est coupé juste avant le 3e intertitre (le 2e s'il n'y en a que
+ * deux) pour y glisser l'encart de demande. Moins de deux intertitres : pas de coupure.
+ */
+function partagerAvantIntertitre(md: string): [string, string] | null {
+  const debuts = Array.from(md.matchAll(/^## /gm), (m) => m.index ?? 0)
+  if (debuts.length < 2) return null
+  const coupe = debuts[Math.min(2, debuts.length - 1)]
+  return [md.slice(0, coupe), md.slice(coupe)]
+}
 
 export default function ArticlePage({ params }: { params: { slug: string } }) {
   const article = getArticle(params.slug)
@@ -60,6 +75,15 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
   const linked = getServices().filter((s) => article.relatedServices.includes(s.slug))
   const related = getRelatedConseils(article, 3)
   const readingMin = readingTimeMinutes(article.content)
+  const fil = [
+    { name: 'Accueil', path: '/' },
+    { name: 'Conseils', path: '/conseils' },
+    { name: article.title, path: `/conseils/${article.slug}` },
+  ]
+  // Brouillons publiés après la mise en ligne du format #R89 seulement (Rémy 03/12/2026).
+  const nouveau = articleNouveauFormat(article)
+  const morceaux = nouveau ? partagerAvantIntertitre(article.content) : null
+  const servicePhoto = article.relatedServices[0] ?? 'urgence-depannage-electricien'
 
   return (
     <>
@@ -68,36 +92,50 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
         dangerouslySetInnerHTML={{ __html: jsonLdScript(articleJsonLd(article)) }}
       />
 
-      <Breadcrumbs
-        items={[
-          { name: 'Accueil', path: '/' },
-          { name: 'Conseils', path: '/conseils' },
-          { name: article.title, path: `/conseils/${article.slug}` },
-        ]}
-      />
+      {nouveau ? (
+        <ArticleHero
+          fil={fil}
+          categorie={article.category}
+          titre={article.title}
+          description={article.description}
+          date={article.date}
+          dateLisible={formatDateFr(article.date)}
+          minutes={readingMin}
+          photo={{
+            ordi: article.cover ?? `/bloc1/${servicePhoto}-ordi.webp`,
+            telephone: `/bloc1/${servicePhoto}-telephone.webp`,
+            alt: article.coverAlt ?? article.title,
+          }}
+        />
+      ) : (
+        <Breadcrumbs items={fil} />
+      )}
 
-      <section className="noise-overlay relative overflow-hidden bg-gradient-to-b from-ink-950 via-ink-900 to-ink-950 py-16 lg:py-20">
-        <div aria-hidden="true" className="bg-grid absolute inset-0" />
-        <div className="relative mx-auto max-w-3xl px-6 lg:px-10">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-400">
-            {article.category}
-          </p>
-          <h1 className="mt-4 text-4xl leading-[1.12] text-sand-50 md:text-5xl">{article.title}</h1>
-          <p className="mt-5 text-lg leading-relaxed text-sand-200">{article.description}</p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-sand-400">
-            <time dateTime={article.date}>{formatDateFr(article.date)}</time>
-            <span className="h-1 w-1 rounded-full bg-sand-600" aria-hidden="true" />
-            <span className="inline-flex items-center gap-1.5">
-              <Clock size={14} />
-              {readingMin} min de lecture
-            </span>
+      {!nouveau && (
+        <section className="noise-overlay relative overflow-hidden bg-gradient-to-b from-ink-950 via-ink-900 to-ink-950 py-16 lg:py-20">
+          <div aria-hidden="true" className="bg-grid absolute inset-0" />
+          <div className="relative mx-auto max-w-3xl px-6 lg:px-10">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-400">
+              {article.category}
+            </p>
+            <h1 className="mt-4 text-4xl leading-[1.12] text-sand-50 md:text-5xl">{article.title}</h1>
+            <p className="mt-5 text-lg leading-relaxed text-sand-200">{article.description}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-sand-400">
+              <time dateTime={article.date}>{formatDateFr(article.date)}</time>
+              <span className="h-1 w-1 rounded-full bg-sand-600" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5">
+                <Clock size={14} />
+                {readingMin} min de lecture
+              </span>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <article className="bg-sand-50 py-16 lg:py-20">
+      {/* Sous le bloc 1 au téléphone : 56 px au plus (#R61, #R89). */}
+      <article className={`bg-sand-50 lg:py-20 ${nouveau ? 'py-10' : 'py-16'}`}>
         <div className="mx-auto max-w-3xl px-6 lg:px-10">
-          {article.cover && (
+          {!nouveau && article.cover && (
             <figure className="mb-12">
               <div className="relative aspect-[16/9] w-full overflow-hidden rounded-panel border border-sand-200 shadow-card">
                 <Image
@@ -112,13 +150,14 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
             </figure>
           )}
 
-          <div className="article-prose">
-            <MDXRemote
-              source={article.content}
-              components={mdxComponents}
-              options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
-            />
-          </div>
+          {(morceaux ?? [article.content]).map((md, i) => (
+            <div key={i}>
+              {i === 1 && <FormulaireArticle />}
+              <div className="article-prose">
+                <MDXRemote source={md} components={mdxComponents} options={mdxOptions} />
+              </div>
+            </div>
+          ))}
 
           {linked.length > 0 && (
             <AnimatedSection className="mt-14 rounded-card border border-brand-600/20 bg-brand-600/5 p-8">

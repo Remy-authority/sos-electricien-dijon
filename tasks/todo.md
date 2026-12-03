@@ -3,6 +3,31 @@
 > Suivi opérationnel des sessions. La checklist de référence long terme vit dans
 > `docs/ETAT.md` (section 2). Ici : les tâches des sessions en cours.
 
+
+## 🔧 CHANTIER 03/12/2026 : bloc 1 partout (branche `bloc1-partout`, kickoff Rémy 30/11)
+
+Durée prévue : une journée. Rien sur `main` avant le GO de Rémy. Formulaire INCHANGÉ (LeadForm tel quel, décision 14/11).
+
+- [ ] A. 15 pages zones : bloc 1 de l'accueil réutilisé (photo plein cadre du métier, H1 « Électricien à <commune> », description de 2 lignes, formulaire), prestations en cartes fixes, texte de zone ouvert, formulaire de fin
+- [ ] B. 8 prestations : même bloc 1, photo = la prestation, paragraphes > 45 mots coupés, une FAQ en bas, blocs aérés
+- [ ] C. Tarifs : sans objet (pas de page /tarifs)
+- [ ] D. Corps des zones : une FAQ, photos du métier, blocs aérés
+- [ ] E. Atelier (rue des Vignes, Fontaine-lès-Dijon) : contact + pied de page, réglage `atelier` dans config
+- [ ] F. Articles au nouveau format (#R89) : brouillons seulement (condition de date), publiés inchangés
+- [ ] Photos : sources 1 200 à 2 000 px, agrandies par Real-ESRGAN local (0 $) ; photos de rue des zones remplacées par des photos du métier du site
+- [ ] Contrôles : nettete, texte, footprint, audit-design 11-12, Lighthouse (3 mesures), captures 390/485/820/1440
+- [ ] Relecture à froid (1 sous-agent), compte rendu ✅/❌, GO
+
+### Recherches Search Console 90 j (02/09 au 01/12), 5 vues ou un clic, à retrouver au curl sur l'aperçu
+Totaux : accueil 3 clics / 82 vues ; prestations 1 / 409 ; zones 2 / 288.
+- /services/panne-de-courant-coupure-electricite : « coupure electricite dijon » (61 vues), « panne de courant » (9)
+- /services/recherche-de-panne-electrique : « coupure electricite dijon » (102), « recherche et diagnostic des pannes électriques bourgogne-franche-comté » (16)
+- /services/urgence-depannage-electricien : « urgence electricien » (1 clic), « coupure electricite dijon » (10), « sos électricité » (19 + 11)
+- /zones/longvic : « electricien longvic » (13)
+- /zones/quetigny : « artisan électricien brétigny » (18, hors sujet)
+- /zones/saint-apollinaire : « electricien saint apollinaire » (16)
+- /zones/talant : « electricien talant » (6)
+
 ## ⚠️ ARBITRAGE CEO du 27/07/2026 (à lire par le Builder AVANT de continuer)
 
 Le Builder a démarré avant que `docs/SEO-GEO-PLAN.md` existe et a établi sa propre liste

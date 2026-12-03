@@ -3,6 +3,7 @@ import { Clock, Mail, MapPin, Phone } from 'lucide-react'
 import { Logo } from '@/components/ui/Logo'
 import { LiveDot } from '@/components/ui/LiveDot'
 import { siteConfig } from '@/config/site.config'
+import { atelier, texteAdresse, RepereAtelier } from '@/components/ui/Atelier'
 import { getServices, getZones } from '@/lib/content'
 
 export function Footer() {
@@ -82,6 +83,16 @@ export function Footer() {
                   {siteConfig.email}
                 </a>
               </li>
+              {atelier && (
+                <li className="flex items-start gap-3">
+                  <RepereAtelier className="mt-0.5 h-4 w-4 shrink-0 text-accent-400" />
+                  <span className="text-sand-300">
+                    Notre atelier
+                    <br />
+                    {texteAdresse()}
+                  </span>
+                </li>
+              )}
               <li className="flex items-start gap-3">
                 <MapPin size={16} className="mt-0.5 shrink-0 text-accent-400" />
                 <span className="text-sand-300">

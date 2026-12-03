@@ -35,3 +35,29 @@ export function extractNumberedSteps(body: string): NumberedSteps | null {
 
   return { lead, steps }
 }
+
+/**
+ * Découpe un corps trop long en paragraphes de `max` mots au plus, toujours entre
+ * deux phrases (point, point d'exclamation ou d'interrogation suivi d'une majuscule).
+ * Aucun mot n'est ajouté, retiré ni déplacé : seule la mise en page change.
+ * Une phrase seule plus longue que `max` reste entière.
+ */
+export function splitParagraphs(body: string, max = 45): string[] {
+  const phrases = body.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý«"])/).map((s) => s.trim()).filter(Boolean)
+  if (phrases.length < 2) return [body]
+  const mots = (s: string) => s.split(/\s+/).filter(Boolean).length
+  if (mots(body) <= max) return [body]
+  const out: string[] = []
+  let cur = ''
+  for (const p of phrases) {
+    const next = cur ? `${cur} ${p}` : p
+    if (cur && mots(next) > max) {
+      out.push(cur)
+      cur = p
+    } else {
+      cur = next
+    }
+  }
+  if (cur) out.push(cur)
+  return out
+}

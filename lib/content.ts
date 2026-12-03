@@ -80,6 +80,8 @@ export interface Article {
   date: string
   category: string
   cover?: string
+  /** Texte alternatif de la couverture (frontmatter `coverAlt`). */
+  coverAlt?: string
   /** Maillage interne automatique → slugs de services. */
   relatedServices: string[]
   /** FAQ de l'article (frontmatter `faq:`), affichée + FAQPage JSON-LD (GEO). */
@@ -168,6 +170,7 @@ export function getArticles(): Article[] {
         date: (data.date as string) || '1970-01-01',
         category: (data.category as string) || 'Conseils',
         cover: coverIfExists(data.cover),
+        coverAlt: (data.coverAlt as string) || undefined,
         relatedServices: (data.relatedServices as string[]) || [],
         faq: (data.faq as FaqItem[]) || [],
         content,
@@ -175,6 +178,18 @@ export function getArticles(): Article[] {
     })
   // Tri antéchronologique (le plus récent d'abord).
   return articles.sort((a, b) => (a.date < b.date ? 1 : -1))
+}
+
+/**
+ * Format d'article #R89 (Rémy 02/12/2026) : photo plein cadre en haut, formulaire au milieu.
+ * Rémy 03/12/2026 : SEULEMENT pour les brouillons publiés après la mise en ligne de ce format ;
+ * les articles déjà publiés gardent leur mise en page. Date à régler, le jour de la mise en
+ * ligne, au lendemain du dernier article publié sur `main`.
+ */
+export const NOUVEAU_FORMAT_DES = '2026-12-04'
+
+export function articleNouveauFormat(a: Pick<Article, 'date'>): boolean {
+  return a.date >= NOUVEAU_FORMAT_DES
 }
 
 export function getArticle(slug: string): Article | undefined {

@@ -72,7 +72,11 @@ const stepVariants = {
   exit: { opacity: 0, x: -24 },
 }
 
-export function LeadForm() {
+/**
+ * `idPrefix` : préfixe des identifiants de champs, pour monter deux formulaires sur une page
+ * (bloc 1 et fin de page) sans `id` en double. Champs et corps envoyé inchangés.
+ */
+export function LeadForm({ idPrefix = '' }: { idPrefix?: string } = {}) {
   const [step, setStep] = useState<Step>(1)
   // Étape atteinte, comptée par `SuiviVisite` (Rémy 13/11/2026 : savoir à quelle étape on abandonne).
   useEffect(() => {
@@ -111,6 +115,7 @@ export function LeadForm() {
   return (
     <div
       data-clic-formulaire
+      data-lead-form
       className="noise-overlay relative overflow-hidden rounded-panel border border-brand-400/20 bg-gradient-to-br from-ink-900 to-ink-950 p-6 md:p-9"
       role="region"
       aria-label="Formulaire de demande"
@@ -203,11 +208,11 @@ export function LeadForm() {
 
               <div className="mt-6 space-y-5">
                 <div>
-                  <label htmlFor="ville" className={labelClass}>
+                  <label htmlFor={`${idPrefix}ville`} className={labelClass}>
                     Commune ou code postal
                   </label>
                   <input
-                    id="ville"
+                    id={`${idPrefix}ville`}
                     name="ville"
                     type="text"
                     autoComplete="postal-code"
@@ -284,11 +289,11 @@ export function LeadForm() {
               <div className="mt-6 space-y-4">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="nom" className={labelClass}>
+                    <label htmlFor={`${idPrefix}nom`} className={labelClass}>
                       Nom <span className="text-accent-400">*</span>
                     </label>
                     <input
-                      id="nom"
+                      id={`${idPrefix}nom`}
                       name="nom"
                       type="text"
                       required
@@ -300,11 +305,11 @@ export function LeadForm() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="telephone" className={labelClass}>
+                    <label htmlFor={`${idPrefix}telephone`} className={labelClass}>
                       Téléphone <span className="text-accent-400">*</span>
                     </label>
                     <input
-                      id="telephone"
+                      id={`${idPrefix}telephone`}
                       name="telephone"
                       type="tel"
                       required
@@ -319,11 +324,11 @@ export function LeadForm() {
                 </div>
 
                 <div>
-                  <label htmlFor="email" className={labelClass}>
+                  <label htmlFor={`${idPrefix}email`} className={labelClass}>
                     Email <span className="text-xs font-normal text-sand-500">(optionnel)</span>
                   </label>
                   <input
-                    id="email"
+                    id={`${idPrefix}email`}
                     name="email"
                     type="email"
                     autoComplete="email"
@@ -335,11 +340,11 @@ export function LeadForm() {
                 </div>
 
                 <div>
-                  <label htmlFor="message" className={labelClass}>
+                  <label htmlFor={`${idPrefix}message`} className={labelClass}>
                     Précisions <span className="text-xs font-normal text-sand-500">(optionnel)</span>
                   </label>
                   <textarea
-                    id="message"
+                    id={`${idPrefix}message`}
                     name="message"
                     rows={3}
                     placeholder="Depuis quand, quels appareils sont touchés, maison ou appartement…"

@@ -18,7 +18,7 @@ export type NavService = { slug: string; navTitle: string }
  * 500 ms. Le menu des prestations s'ouvre en panneau animé au survol sur desktop,
  * en accordéon sur mobile : c'est la version multi-pages du header de référence.
  */
-export function Header({ services }: { services: NavService[] }) {
+export function Header({ services, articlesBloc1 = [] }: { services: NavService[]; articlesBloc1?: string[] }) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
@@ -45,10 +45,12 @@ export function Header({ services }: { services: NavService[] }) {
     { href: '/contact', label: 'Contact' },
   ]
 
-  // Les pages détail zone/prestation/conseil n'ont pas de hero sombre : elles
-  // démarrent directement sur le bandeau clair du fil d'Ariane (Breadcrumbs),
-  // contrairement aux autres pages qui posent un PageHeader sombre en haut.
-  const hasLightTop = /^\/(zones|services|conseils)\/[^/]+\/?$/.test(pathname)
+  // Les articles démarrent sur le bandeau clair du fil d'Ariane (Breadcrumbs).
+  // Les pages zone et prestation ont, comme l'accueil, un bloc 1 photo sombre :
+  // l'en-tête y reste transparent tant qu'on n'a pas défilé.
+  // Les articles au format #R89 (`articlesBloc1`) ont eux aussi un bloc 1 photo sombre.
+  const article = /^\/conseils\/([^/]+)\/?$/.exec(pathname)
+  const hasLightTop = Boolean(article && !articlesBloc1.includes(article[1]))
 
   // Le menu mobile ouvert force l'en-tête clair : sinon la barre sombre flotte
   // au-dessus d'un panneau crème, sans cohérence.
