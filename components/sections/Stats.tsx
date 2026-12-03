@@ -38,7 +38,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
 export function Stats() {
   return (
-    <section className="relative overflow-hidden bg-ink-900 py-16 lg:py-20">
+    <section className="relative overflow-hidden bg-ink-900 py-10 lg:py-20">
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgb(var(--c-accent-500)/0.12),transparent_58%)]"
@@ -49,17 +49,17 @@ export function Stats() {
       <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
         {/* Alignement à gauche et filets verticaux en cuivre : la bande se lit comme
             un bornier, pas comme une rangée de chiffres centrés. */}
-        <dl className="grid gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-8 text-center lg:grid-cols-4 lg:gap-y-10 lg:text-left">
           {siteConfig.stats.map((stat) => (
             <div
               key={stat.label}
-              className="border-brand-400/25 px-0 sm:px-8 sm:first:pl-0 lg:border-l lg:first:border-l-0"
+              className="border-brand-400/25 lg:border-l lg:px-8 lg:first:border-l-0 lg:first:pl-0"
             >
-              <dd className="font-display text-5xl font-medium tracking-tight text-brand-300 lg:text-6xl">
+              <dd className="font-display text-4xl font-medium tracking-tight text-brand-300 lg:text-6xl">
                 <Counter value={stat.value} suffix={stat.suffix} />
               </dd>
-              <dt className="mt-3 flex items-center gap-2 text-sm uppercase tracking-[0.18em] text-sand-300">
-                <span className="h-1 w-1 rounded-full bg-accent-400" aria-hidden="true" />
+              <dt className="mt-2 flex items-center justify-center gap-2 text-xs uppercase tracking-[0.14em] text-sand-300 lg:mt-3 lg:justify-start lg:text-sm lg:tracking-[0.18em]">
+                <span className="hidden h-1 w-1 rounded-sm bg-accent-400 lg:block" aria-hidden="true" />
                 {stat.label}
               </dt>
             </div>

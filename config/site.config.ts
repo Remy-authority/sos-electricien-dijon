@@ -127,7 +127,7 @@ export const siteConfig = {
   /* ── Zone d'intervention (schema areaServed + bloc zones) ── */
   serviceArea: {
     base: 'Dijon',
-    radiusKm: 30,
+    radiusKm: 40,
     // Quartiers de Dijon cités pour la couverture géo fine (maillage, pas de page dédiée).
     districts: [
       'Centre-ville', 'Montchapet', "Fontaine d'Ouche", 'Grésilles',
@@ -175,8 +175,9 @@ export const siteConfig = {
     title: 'Le courant,\nde la panne à la mise aux normes',
     // DEMO – texte à valider avec le loueur
     body: [
-      "SOS Électricien Dijon intervient sur les installations électriques des logements et des locaux professionnels, à Dijon et dans les communes de la métropole. Disjoncteur qui saute, prise qui chauffe, pièce sans courant, tableau vétuste, odeur de brûlé : nous traitons l'urgence, puis nous remontons à la cause au lieu de réarmer et de partir.",
-      "Nous faisons de l'électricité, et rien d'autre. Dépannage en urgence, coupure de courant, disjoncteur qui saute, recherche de panne et court-circuit, rénovation de tableau, mise aux normes, prises, interrupteurs et éclairage, parties communes de copropriété et locaux professionnels. Le devis est annoncé avant l'intervention, et chaque chantier se termine par un contrôle sous tension.",
+      "SOS Électricien Dijon intervient chez les particuliers et dans les locaux professionnels, à Dijon et dans les communes de la métropole.",
+      "Disjoncteur qui saute, prise qui chauffe, pièce sans courant, odeur de brûlé : nous traitons l'urgence, puis nous remontons à la cause.",
+      "Nous faisons de l'électricité, et rien d'autre. Le prix est annoncé avant, et chaque chantier finit par un contrôle sous tension.",
     ],
     highlight: 'Aucune remise sous tension sans contrôle',
   },
@@ -187,28 +188,28 @@ export const siteConfig = {
       icon: 'phone',
       step: '01',
       title: 'Votre appel',
-      desc: "Vous décrivez ce qui se passe : disjoncteur qui retombe, pièce entière sans courant, prise noircie, odeur de brûlé. Nous qualifions le risque et nous vous donnons les gestes à faire tout de suite.",
+      desc: "Disjoncteur qui retombe, pièce sans courant, prise noircie : vous décrivez, nous jugeons le risque et donnons les gestes immédiats.",
       duration: 'Immédiat',
     },
     {
       icon: 'shield',
       step: '02',
       title: 'Mise en sécurité',
-      desc: "En arrivant, nous isolons le circuit en cause plutôt que de couper tout le logement, pour que le réfrigérateur et le chauffage continuent de tourner pendant la recherche.",
+      desc: "Nous isolons le seul circuit en cause : le réfrigérateur et le chauffage continuent de tourner pendant la recherche.",
       duration: 'Dès l\'arrivée',
     },
     {
       icon: 'search',
       step: '03',
       title: 'Recherche et réparation',
-      desc: "Nous sectionnons le réseau circuit par circuit, nous mesurons, nous localisons le défaut, et nous réparons : conducteur abîmé, appareillage hors service, différentiel fatigué, borne desserrée.",
+      desc: "Circuit par circuit, nous mesurons et localisons le défaut, puis nous réparons : conducteur abîmé, différentiel fatigué, borne desserrée.",
       duration: 'Jour J',
     },
     {
       icon: 'check',
       step: '04',
       title: 'Contrôle sous tension',
-      desc: "Nous testons les différentiels, nous vérifions le circuit remis en service devant vous, et nous vous disons ce qui reste à surveiller ou à reprendre sur l'installation.",
+      desc: "Différentiels testés, circuit vérifié devant vous, puis nous vous disons ce qui reste à surveiller sur l'installation.",
       duration: 'Avant de partir',
     },
   ],
@@ -221,7 +222,7 @@ export const siteConfig = {
   stats: [
     { value: 24, suffix: 'h/24', label: 'Ligne urgence' },
     { value: 7, suffix: 'j/7', label: 'Week-ends et fériés' },
-    { value: 30, suffix: ' km', label: 'Rayon autour de Dijon' },
+    { value: 40, suffix: ' km', label: 'Rayon autour de Dijon' },
     { value: 8, suffix: '', label: 'Prestations électricité' },
   ],
 
@@ -229,22 +230,22 @@ export const siteConfig = {
     {
       icon: 'shield',
       title: 'On cherche la cause, pas le bouton',
-      desc: "Un disjoncteur qui saute signale un défaut réel. Le réarmer sans chercher ce qui l'a fait tomber revient à désactiver une sécurité qui vient de faire son travail.",
+      desc: "Un disjoncteur qui saute signale un défaut réel. Le réarmer sans chercher, c'est neutraliser une sécurité qui vient de servir.",
     },
     {
       icon: 'clock',
       title: 'Une ligne ouverte 7j/7',
-      desc: "Une coupure totale un dimanche soir, un chauffe-eau mort en plein hiver, une prise qui a noirci : ces situations ne choisissent pas leur horaire.",
+      desc: "Coupure un dimanche soir, chauffe-eau mort en plein hiver, prise noircie : ces pannes ne choisissent pas leur horaire.",
     },
     {
       icon: 'euro',
       title: 'Le prix annoncé avant',
-      desc: "Vous savez ce que coûte l'intervention avant qu'elle commence. Si ce qu'on trouve derrière le tableau change la donne, vous le savez avant, pas sur la facture.",
+      desc: "Vous connaissez le prix avant le début. Si le tableau réserve une surprise, vous le savez avant, jamais sur la facture.",
     },
     {
       icon: 'star',
       title: 'Un artisan, pas une plateforme',
-      desc: "Vous parlez à la personne qui interviendra chez vous. Pas de centrale d'appel qui revend votre demande au premier disponible du secteur.",
+      desc: "Vous parlez à l'électricien qui viendra chez vous, pas à une centrale d'appel qui passe votre demande au premier venu.",
     },
   ],
 
@@ -252,11 +253,11 @@ export const siteConfig = {
   homeFaq: [
     {
       q: 'Combien coûte une intervention électrique à Dijon ?',
-      a: "Le prix dépend de la prestation, pas de l'heure de l'appel : une recherche de panne sur un circuit, le remplacement d'un différentiel, la reprise complète d'un tableau ou la mise aux normes d'un logement entier ne se facturent pas de la même façon. Nous annonçons le tarif au téléphone à partir de ce que vous décrivez, puis nous le confirmons sur place avant de commencer. Rien ne démarre sans votre accord.",
+      a: "Le prix dépend de la prestation, pas de l'heure de l'appel. Une recherche de panne, un différentiel changé ou un tableau repris ne se facturent pas pareil. Nous annonçons le tarif au téléphone d'après votre description. Nous le confirmons sur place avant de commencer. Rien ne démarre sans votre accord.",
     },
     {
       q: 'Intervenez-vous en urgence le soir, le week-end et les jours fériés ?',
-      a: "Oui. Une installation qui déclenche en boucle, une odeur de brûlé au tableau ou une coupure totale dans un logement occupé ne peuvent pas attendre le lundi. Notre ligne est ouverte 7j/7 pour les urgences sur Dijon et les communes de l'agglomération, dans un rayon d'environ 30 km.",
+      a: "Oui. Une installation qui déclenche en boucle, une odeur de brûlé au tableau ou une coupure totale dans un logement occupé ne peuvent pas attendre le lundi. Notre ligne est ouverte 7j/7 pour les urgences sur Dijon et les communes de l'agglomération, dans un rayon d'environ 40 km.",
     },
     {
       q: 'Mon disjoncteur saute sans arrêt, qu\'est-ce que ça veut dire ?',

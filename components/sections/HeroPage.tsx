@@ -10,7 +10,8 @@ import { NetteteApresChargement } from '@/components/ui/NetteteApresChargement'
  * défilement : le formulaire reste toujours lisible.
  */
 export interface HeroPage {
-  fil: { name: string; path: string }[]
+  /** Fil d'Ariane ; absent sur l'accueil. */
+  fil?: { name: string; path: string }[]
   /** Le H1, déjà coupé en deux lignes. */
   titre: [string, string]
   /** Une phrase propre à la page, deux lignes au plus. */
@@ -79,11 +80,13 @@ export function HeroDePage({ page }: { page: HeroPage }) {
 
       <div className="relative mx-auto w-full max-w-7xl px-6 pb-6 lg:grid lg:grid-cols-12 lg:items-start lg:gap-12 lg:px-10 lg:pb-20 lg:pt-[116px]">
         <div className="flex min-h-[max(58svh,400px)] flex-col justify-center pb-8 pt-[84px] text-center [container-type:inline-size] lg:col-span-6 lg:min-h-0 lg:p-0 lg:text-left">
-          <div className="flex justify-center lg:justify-start [&_ol]:justify-center lg:[&_ol]:justify-start">
-            <Breadcrumbs items={page.fil} tone="sombre" />
-          </div>
+          {page.fil && (
+            <div className="mb-5 flex justify-center lg:justify-start [&_ol]:justify-center lg:[&_ol]:justify-start">
+              <Breadcrumbs items={page.fil} tone="sombre" />
+            </div>
+          )}
           <h1
-            className="mt-5 leading-[1.08] text-sand-50 [filter:drop-shadow(0_2px_14px_rgb(0_0_0/0.5))]"
+            className="leading-[1.08] text-sand-50 [filter:drop-shadow(0_2px_14px_rgb(0_0_0/0.5))]"
             style={{ fontSize: tailleTitre(page.titre) }}
           >
             <span className="block whitespace-nowrap">{page.titre[0]}</span>

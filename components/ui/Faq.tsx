@@ -17,6 +17,7 @@ export function Faq({
   subtitle,
   serre = false,
   fond = 'bg-white',
+  mots,
 }: {
   items: FaqItem[]
   title?: ReactNode
@@ -26,6 +27,8 @@ export function Faq({
   serre?: boolean
   /** Avec `serre` : fond uni, choisi par la page pour différer du bandeau précédent et du formulaire de fin (sand-100). */
   fond?: 'bg-white' | 'bg-sand-50'
+  /** Avec `serre` : mots par paragraphe au plus dans les réponses. */
+  mots?: number
 }) {
   if (!items?.length) return null
 
@@ -53,7 +56,7 @@ export function Faq({
           }
           subtitle={subtitle}
         />
-        <FaqAccordion items={items} decoupe={serre} />
+        <FaqAccordion items={items} decoupe={serre} mots={mots} />
       </div>
     </section>
   )
