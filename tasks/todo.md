@@ -8,18 +8,20 @@
 
 Durée prévue : une journée. Rien sur `main` avant le GO de Rémy. Formulaire INCHANGÉ (LeadForm tel quel, décision 14/11).
 
-- [ ] A. 15 pages zones : bloc 1 de l'accueil réutilisé (photo plein cadre du métier, H1 « Électricien à <commune> », description de 2 lignes, formulaire), prestations en cartes fixes, texte de zone ouvert, formulaire de fin
-- [ ] B. 8 prestations : même bloc 1, photo = la prestation, paragraphes > 45 mots coupés, une FAQ en bas, blocs aérés
-- [ ] C. Tarifs : sans objet (pas de page /tarifs)
-- [ ] D. Corps des zones : une FAQ, photos du métier, blocs aérés
-- [ ] E. Atelier (rue des Vignes, Fontaine-lès-Dijon) : contact + pied de page, réglage `atelier` dans config
-- [ ] F. Articles au nouveau format (#R89) : brouillons seulement (condition de date), publiés inchangés
-- [ ] Photos : sources 1 200 à 2 000 px, agrandies par Real-ESRGAN local (0 $) ; photos de rue des zones remplacées par des photos du métier du site
-- [ ] Contrôles : nettete, texte, footprint, audit-design 11-12, Lighthouse (3 mesures), captures 390/485/820/1440
-- [ ] Relecture à froid (1 sous-agent), compte rendu ✅/❌, GO
+- [x] A. 15 pages zones : bloc 1 de l'accueil réutilisé (photo plein cadre du métier, H1 « Électricien à <commune> », description de 2 lignes, formulaire), prestations en cartes fixes, texte de zone ouvert, formulaire de fin
+- [x] B. 8 prestations : même bloc 1, photo = la prestation, paragraphes > 45 mots coupés, une FAQ en bas, blocs aérés
+- [x] C. Tarifs : sans objet (pas de page /tarifs)
+- [x] D. Corps des zones : une FAQ, photos du métier, blocs aérés
+- [x] E. Atelier (rue des Vignes, Fontaine-lès-Dijon) : contact + pied de page, réglage `atelier` dans config
+- [x] F. Articles au nouveau format (#R89) : brouillons seulement (condition de date), publiés inchangés
+- [x] Photos : sources 1 200 à 2 000 px, agrandies par Real-ESRGAN local (0 $) ; photos de rue des zones remplacées par des photos du métier du site
+- [x] Contrôles : nettete, texte, footprint, audit-design 11-12, Lighthouse (3 mesures), captures 390/485/820/1440
+- [x] Relecture à froid (1 sous-agent), compte rendu ✅/❌, GO
 - [x] Pied de page mobile en volets, centré, sans description (Rémy 03/12, 2ba5e50)
 - [x] Accueil mobile refait (Rémy 03/12 « c'est cata ») : bloc 1 photo + formulaire, prestations 2 par rangée, déroulé juste après, carte des 40 km (#R60), formulaire de fin ; 20 497 → 10 798 px au téléphone ; persona fictive retirée ; rayon 30 → 40 km dans les 15 zones
 - [x] Contrôles accueil sur 49bf613 : check-texte 794/800 CODE 0, audit-design AUCUN DÉFAUT, footprint CODE 0 (7 phrases d'articles réécrites), GSC 0 expression perdue, Lighthouse mobile 92 contre 94 en ligne (LCP 3,3 s contre 3,0 s, photo plein cadre)
+- [x] Mise en ligne au GO de Rémy (03/12, « ok go ») : main 5a2f116, Rank OS f96e4656b, ssoProtection remise
+- [ ] Mesure à 14 jours le 17/12/2026 : formulaires commencés et envoyés (zones, prestations, accueil) contre les 30 jours d'avant
 
 ### Recherches Search Console 90 j (02/09 au 01/12), 5 vues ou un clic, à retrouver au curl sur l'aperçu
 Totaux : accueil 3 clics / 82 vues ; prestations 1 / 409 ; zones 2 / 288.

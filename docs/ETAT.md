@@ -1,5 +1,14 @@
 # ETAT.md — Journal de bord SOS Électricien Dijon
 
+## 03/12/2026 : bloc 1 partout et accueil mobile refait (kickoff 30/11, GO Rémy « ok go » le 03/12)
+- En ligne : main 5a2f116 (avance rapide de `bloc1-partout`, article autoblog du 03/12 rattrapé), production READY, curl 200 sur l'accueil, /zones, une prestation, une zone, un article.
+- Fait : bloc 1 photo + formulaire sur les 15 zones et les 8 prestations ; atelier (rue des Vignes, Fontaine-lès-Dijon) ; format #R89 pour les brouillons seulement (`NOUVEAU_FORMAT_DES = 2026-12-04`, lendemain du dernier article publié) ; pied de page mobile en volets ; accueil refait pour le téléphone (20 497 à 10 798 px, carte des 40 km avec 439 communes en vert, persona fictive retirée, rayon 30 à 40 km dans les 15 zones).
+- Contrôles sur 49bf613 : check-texte 794/800 CODE 0, audit-design AUCUN DÉFAUT, check-footprint complet CODE 0, 0 expression Search Console perdue. Lighthouse mobile 92 contre 94 (LCP 3,3 s contre 3,0 s).
+- check-fin-de-site www : CODE 1, seul défaut « Resend : aucun email tracé » (formulaire inchangé, test interdit par le kickoff).
+- Rank OS f96e4656b : travaux (note 6 à 8,5), capture, chantier BLOC1 terminé, accueil en réindexation. /contact et /mentions-legales non indexées : exclues par règle.
+- ssoProtection remise à `all_except_custom_domains` (PATCH 200, GET vérifié).
+- Mesure à 14 jours : le 17/12/2026 (formulaires commencés et envoyés sur zones, prestations, accueil, contre les 30 jours d'avant : zones 71 vues, prestations 129, accueil 22, 16 demandes en tout).
+
 ## 02/11/2026 : articles à 7 par semaine (#R82, demandé par Rémy)
 - 91 brouillons relus, un par jour du 03/11/2026 au 31/01/2027, sujets de travaux en premier (Elec Energies ne prend que les travaux), aucun article de ville, aucun prix.
 - Publication quotidienne (`.github/workflows`, 05 h 31 UTC) ; `scripts/verifier-brouillon.mjs` refuse un brouillon hors limites (title 30-60, description 120-160). 53 titres d'articles publiés réécrits ; 1 doublon redirigé en 301.

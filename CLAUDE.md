@@ -17,6 +17,7 @@
 - **Ce repo est un TEMPLATE.** Il servira de base aux prochains sites (autre métier / ville /
   locataire). Objectif : déployer un site N+1 en changeant surtout la **config** + le **contenu**,
   sans réécrire le code. Tout ce qu'on décide ici doit rester générique et réutilisable.
+- **Atelier affiché (Rémy 22/11/2026, en ligne le 03/12/2026) : « rue des Vignes, Fontaine-lès-Dijon » sur la page contact et le pied de page.** Si Elec Energies part, vider `atelier` dans `config/site.config.ts` le jour même. Le numéro de la rue ne s'écrit jamais ; rien dans les données structurées (ni `address`, ni note, ni avis).
 
 ---
 
