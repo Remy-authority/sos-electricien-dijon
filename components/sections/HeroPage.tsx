@@ -73,7 +73,7 @@ export function HeroDePage({ page }: { page: HeroPage }) {
       <NetteteApresChargement />
       <div className="absolute inset-x-0 top-0 -z-10 h-[100svh] min-h-[560px] lg:inset-0 lg:h-auto lg:min-h-0">
         <PhotoBloc1 photo={page.photo} />
-        <div aria-hidden="true" className="absolute inset-0 bg-ink-950/55 lg:bg-transparent lg:bg-gradient-to-r lg:from-ink-950/70 lg:via-ink-950/40 lg:to-ink-950/5" />
+        <div aria-hidden="true" className="absolute inset-0 bg-ink-950/60 lg:bg-transparent lg:bg-gradient-to-r lg:from-ink-950/85 lg:via-ink-950/55 lg:to-ink-950/10" />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink-950 to-transparent lg:h-1/4" />
       </div>
 
@@ -83,14 +83,14 @@ export function HeroDePage({ page }: { page: HeroPage }) {
             <Breadcrumbs items={page.fil} tone="sombre" />
           </div>
           <h1
-            className="mt-5 leading-[1.08] text-sand-50"
+            className="mt-5 leading-[1.08] text-sand-50 [filter:drop-shadow(0_2px_14px_rgb(0_0_0/0.5))]"
             style={{ fontSize: tailleTitre(page.titre) }}
           >
             <span className="block whitespace-nowrap">{page.titre[0]}</span>
             <span className="text-gradient-accent block whitespace-nowrap">{page.titre[1]}</span>
           </h1>
           <p
-            className="mx-auto mt-4 max-w-xl leading-relaxed text-sand-200 [text-wrap:balance] lg:mx-0"
+            className="mx-auto mt-4 max-w-xl leading-relaxed text-sand-200 [text-shadow:0_1px_12px_rgb(0_0_0/0.5)] [text-wrap:balance] lg:mx-0"
             style={{ fontSize: taillePhrase(page.phrase) }}
           >
             {page.phrase}
