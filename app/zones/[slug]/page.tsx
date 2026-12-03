@@ -131,7 +131,13 @@ export default function ZonePage({ params }: { params: { slug: string } }) {
         </Bandeau>
       )}
 
-      <Faq items={zone.faq} eyebrow={zone.name} serre />
+      {/* Le dernier bandeau est en sand-50 (ou blanc sans suite ni voisines) : la FAQ prend l'autre fond. */}
+      <Faq
+        items={zone.faq}
+        eyebrow={zone.name}
+        serre
+        fond={suite.length > 0 || zone.neighbours.length > 0 ? 'bg-white' : 'bg-sand-50'}
+      />
 
       <FormulaireFin
         titre={`Une panne à ${zone.name} ?`}

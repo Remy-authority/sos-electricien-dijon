@@ -29,7 +29,7 @@
   "faq": [
     {
       "q": "Mon éclairage faiblit quand une machine démarre, est-ce grave ?",
-      "a": "Ce n'est pas dangereux en soi, mais c'est le signe d'une chute de tension. Le circuit n'a pas la section nécessaire pour l'appel de courant au démarrage, souvent parce que la distance est importante ou parce que l'atelier est alimenté en dérivation depuis la maison. La solution est un circuit dédié correctement dimensionné. Augmenter la protection ne changerait rien au phénomène, puisque ce n'est pas elle qui limite."
+      "a": "Ce n'est pas dangereux en soi, mais c'est le signe d'une chute de tension : le circuit n'a pas la section nécessaire pour l'appel de courant au démarrage, souvent parce que la distance est importante ou parce que l'atelier est alimenté en dérivation depuis la maison. La solution est un circuit dédié correctement dimensionné. Augmenter la protection ne changerait rien au phénomène, puisque ce n'est pas elle qui limite."
     },
     {
       "q": "Quel type de prise pour un atelier ?",

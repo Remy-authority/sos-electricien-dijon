@@ -129,7 +129,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
         )}
       </Bandeau>
 
-      <Faq items={service.faq} eyebrow={service.navTitle} serre />
+      <Faq items={service.faq} eyebrow={service.navTitle} serre fond={FONDS[service.blocks.length % 2]} />
 
       <FormulaireFin
         titre={`${service.navTitle} : décrivez la situation`}

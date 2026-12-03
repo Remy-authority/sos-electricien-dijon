@@ -8,7 +8,8 @@ import { EASE } from '@/lib/motion'
 import { splitParagraphs } from '@/lib/text'
 import type { FaqItem } from '@/lib/content'
 
-export function FaqAccordion({ items }: { items: FaqItem[] }) {
+/** `decoupe` : pages de zone et de prestation seulement ; ailleurs (articles, accueil), balisage d'origine. */
+export function FaqAccordion({ items, decoupe = false }: { items: FaqItem[]; decoupe?: boolean }) {
   const [open, setOpen] = useState<number | null>(0)
 
   return (
@@ -57,12 +58,16 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.3, ease: EASE }}
                 >
-                  <div className="space-y-3 px-6 pb-6 leading-relaxed text-sand-600 lg:px-8 lg:pb-8">
-                    {/* Réponse de plus de 45 mots : coupée entre deux phrases, aucun mot changé. */}
-                    {splitParagraphs(item.a).map((t) => (
-                      <p key={t.slice(0, 40)}>{t}</p>
-                    ))}
-                  </div>
+                  {decoupe ? (
+                    <div className="space-y-3 px-6 pb-6 leading-relaxed text-sand-600 lg:px-8 lg:pb-8">
+                      {/* Réponse de plus de 45 mots : coupée entre deux phrases, aucun mot changé. */}
+                      {splitParagraphs(item.a).map((t, j) => (
+                        <p key={j}>{t}</p>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="px-6 pb-6 leading-relaxed text-sand-600 lg:px-8 lg:pb-8">{item.a}</p>
+                  )}
                 </motion.div>
               )}
             </AnimatePresence>

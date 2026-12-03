@@ -71,10 +71,10 @@ export function HeroDePage({ page }: { page: HeroPage }) {
       className="noise-overlay relative isolate overflow-hidden bg-ink-950 lg:flex lg:min-h-[max(100svh,680px)] lg:items-center"
     >
       <NetteteApresChargement />
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-[100svh] min-h-[560px] lg:inset-0 lg:h-auto lg:min-h-0">
+      <div className="absolute inset-x-0 top-0 -z-10 h-[100svh] min-h-[560px] lg:inset-0 lg:h-auto lg:min-h-0">
         <PhotoBloc1 photo={page.photo} />
-        <div className="absolute inset-0 bg-ink-950/55 lg:bg-transparent lg:bg-gradient-to-r lg:from-ink-950/70 lg:via-ink-950/40 lg:to-ink-950/5" />
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink-950 to-transparent lg:h-1/4" />
+        <div aria-hidden="true" className="absolute inset-0 bg-ink-950/55 lg:bg-transparent lg:bg-gradient-to-r lg:from-ink-950/70 lg:via-ink-950/40 lg:to-ink-950/5" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink-950 to-transparent lg:h-1/4" />
       </div>
 
       <div className="relative mx-auto w-full max-w-7xl px-6 pb-6 lg:grid lg:grid-cols-12 lg:items-start lg:gap-12 lg:px-10 lg:pb-20 lg:pt-[116px]">

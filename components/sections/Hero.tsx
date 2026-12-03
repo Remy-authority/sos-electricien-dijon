@@ -6,7 +6,6 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight, Euro, Phone, ShieldCheck, Zap } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { GradientBlob } from '@/components/ui/GradientBlob'
-import { LeadForm } from '@/components/ui/LeadForm'
 import { LiveDot } from '@/components/ui/LiveDot'
 import { EASE } from '@/lib/motion'
 import { siteConfig } from '@/config/site.config'
@@ -23,12 +22,7 @@ const proofs = [
   { icon: ShieldCheck, title: 'Contrôle sous tension', desc: 'Rien ne repart sans essai devant vous' },
 ]
 
-/** Bloc 1 de l'accueil. Les pages de zone et de prestation utilisent `HeroDePage` (HeroPage.tsx). */
 export function Hero() {
-  return <HeroAccueil />
-}
-
-function HeroAccueil() {
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], [0, 90])

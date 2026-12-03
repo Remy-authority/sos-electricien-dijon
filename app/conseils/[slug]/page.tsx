@@ -150,14 +150,21 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
             </figure>
           )}
 
-          {(morceaux ?? [article.content]).map((md, i) => (
-            <div key={i}>
-              {i === 1 && <FormulaireArticle />}
-              <div className="article-prose">
-                <MDXRemote source={md} components={mdxComponents} options={mdxOptions} />
+          {morceaux ? (
+            morceaux.map((md, i) => (
+              <div key={i}>
+                {i === 1 && <FormulaireArticle />}
+                <div className="article-prose">
+                  <MDXRemote source={md} components={mdxComponents} options={mdxOptions} />
+                </div>
               </div>
+            ))
+          ) : (
+            // Articles déjà publiés : balisage d'origine, inchangé.
+            <div className="article-prose">
+              <MDXRemote source={article.content} components={mdxComponents} options={mdxOptions} />
             </div>
-          ))}
+          )}
 
           {linked.length > 0 && (
             <AnimatedSection className="mt-14 rounded-card border border-brand-600/20 bg-brand-600/5 p-8">

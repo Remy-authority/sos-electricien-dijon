@@ -16,6 +16,7 @@ export function Faq({
   eyebrow = 'FAQ',
   subtitle,
   serre = false,
+  fond = 'bg-white',
 }: {
   items: FaqItem[]
   title?: ReactNode
@@ -23,13 +24,15 @@ export function Faq({
   subtitle?: string
   /** Pages de zone et de prestation : 48 px entre blocs au téléphone. */
   serre?: boolean
+  /** Avec `serre` : fond uni, choisi par la page pour différer du bandeau précédent et du formulaire de fin (sand-100). */
+  fond?: 'bg-white' | 'bg-sand-50'
 }) {
   if (!items?.length) return null
 
   return (
     <section
       id="faq"
-      className={`relative bg-gradient-to-b from-sand-50 to-sand-100 ${serre ? 'py-6 lg:py-24' : 'py-24 lg:py-32'}`}
+      className={`relative ${serre ? `${fond} py-6 lg:py-24` : 'bg-gradient-to-b from-sand-50 to-sand-100 py-24 lg:py-32'}`}
       aria-labelledby="faq-title"
     >
       <script
@@ -50,7 +53,7 @@ export function Faq({
           }
           subtitle={subtitle}
         />
-        <FaqAccordion items={items} />
+        <FaqAccordion items={items} decoupe={serre} />
       </div>
     </section>
   )
