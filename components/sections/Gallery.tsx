@@ -14,8 +14,6 @@ const items = [
     src: '/gallery/01-tableau-repere.jpg',
     alt: 'Tableau électrique moderne aux circuits repérés par étiquettes',
     title: 'Tableau repris et repéré',
-    caption:
-      "Rangées séparées, différentiels adaptés, chaque départ étiqueté : une coupure devient localisée au lieu d'éteindre tout le logement.",
     className: 'col-span-2 lg:row-span-2',
     ratio: 'aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[30rem]',
   },
@@ -23,7 +21,6 @@ const items = [
     src: '/gallery/02-mesure-multimetre.jpg',
     alt: 'Mesure de tension au multimètre sur un circuit ouvert',
     title: 'Recherche de panne',
-    caption: 'On sectionne, on mesure, on désigne le circuit fautif.',
     className: '',
     ratio: 'aspect-[4/3]',
   },
@@ -31,7 +28,6 @@ const items = [
     src: '/gallery/03-prise-echauffement.jpg',
     alt: 'Prise murale démontée dont les bornes ont noirci',
     title: 'Point qui a chauffé',
-    caption: 'Une prise noircie ne se remet jamais en service sans contrôle.',
     className: '',
     ratio: 'aspect-[4/3]',
   },
@@ -39,7 +35,6 @@ const items = [
     src: '/gallery/04-differentiel-test.jpg',
     alt: 'Doigt appuyant sur le bouton test d’un interrupteur différentiel',
     title: 'Essai des différentiels',
-    caption: 'Le test qui vérifie que la protection des personnes fonctionne.',
     className: '',
     ratio: 'aspect-[4/3]',
   },
@@ -47,7 +42,6 @@ const items = [
     src: '/gallery/05-cave-voutee.jpg',
     alt: 'Boîtier électrique étanche fixé sur la pierre d’une cave voûtée',
     title: 'Caves et locaux humides',
-    caption: 'Matériel étanche et circuit séparé, la règle en cave bourguignonne.',
     className: '',
     ratio: 'aspect-[4/3]',
   },
@@ -55,7 +49,6 @@ const items = [
     src: '/gallery/06-communs-immeuble.jpg',
     alt: 'Coffret électrique de parties communes dans un local technique d’immeuble',
     title: 'Parties communes',
-    caption: 'Éclairage, colonne, coffret des communs : le périmètre du syndic.',
     className: '',
     ratio: 'aspect-[4/3]',
   },
@@ -110,7 +103,6 @@ export function Gallery() {
               </div>
               <div className="absolute inset-x-0 bottom-0 p-3 sm:p-6">
                 <p className="font-display text-sm font-medium leading-snug text-sand-50 sm:text-xl">{item.title}</p>
-                <p className="mt-1.5 hidden text-sm leading-relaxed text-sand-300 sm:block">{item.caption}</p>
               </div>
             </AnimatedSection>
           ))}

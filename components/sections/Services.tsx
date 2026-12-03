@@ -6,7 +6,7 @@ import type { Service } from '@/lib/content'
 /**
  * Prestations de l'accueil (refait le 03/12/2026, Rémy : « version mobile, c'est cata ») :
  * huit cartes FIXES de même hauteur, jamais un carrousel. Deux par rangée au téléphone
- * (icône dessinée + nom), quatre par rangée sur ordinateur avec la première précision.
+ * (icône dessinée + nom), quatre par rangée sur ordinateur.
  */
 export function Services({ services }: { services: Service[] }) {
   if (!services.length) return null
@@ -36,9 +36,6 @@ export function Services({ services }: { services: Service[] }) {
                   <ServiceIcon icon={s.icon} className="h-5 w-5" />
                 </span>
                 <h3 className="mt-3 text-[0.95rem] leading-snug lg:mt-5 lg:text-lg">{s.navTitle}</h3>
-                {s.bullets[0] && (
-                  <p className="mt-2 hidden text-sm leading-relaxed text-sand-600 lg:block">{s.bullets[0]}</p>
-                )}
                 <span className="mt-auto hidden pt-5 text-sm font-medium text-brand-600 transition-colors group-hover:text-accent-500 lg:inline">
                   Voir la prestation
                   <span className="ml-2 inline-block transition-transform group-hover:translate-x-1">→</span>

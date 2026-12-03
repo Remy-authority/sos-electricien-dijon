@@ -23,8 +23,8 @@ export function CarteDijon() {
         <div className="text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent-500">Où nous intervenons</p>
           <h2 id="carte-titre" className="mx-auto mt-4 max-w-2xl text-[clamp(1.8rem,4vw,3.25rem)] leading-[1.1] [text-wrap:balance]">
-            Toutes les communes à {CARTE.km}&nbsp;km
-            <span className="text-gradient-ink italic"> autour de Dijon</span>
+            Toutes les communes à {CARTE.km}&nbsp;km{' '}
+            <span className="text-gradient-ink italic">autour de Dijon</span>
           </h2>
         </div>
 

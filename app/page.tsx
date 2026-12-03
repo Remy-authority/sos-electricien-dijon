@@ -53,7 +53,7 @@ export default function HomePage() {
         subtitle="Prix, urgence, disjoncteur qui saute, mise aux normes : ce qu'on nous demande le plus souvent."
       />
       <FormulaireFin
-        titre="SOS Électricien Dijon : décrivez la panne"
+        titre="Décrivez la panne, nous vous rappelons"
         sousTitre="Trois questions sur votre situation, puis nous vous rappelons avec un tarif et un créneau."
       />
     </>

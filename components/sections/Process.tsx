@@ -24,7 +24,10 @@ export function Process() {
       <div className="relative mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-12 lg:gap-16 lg:px-10">
         {/* Colonne de titre collante : sans cela, elle s'arrête à la 2e étape et
             laisse un grand vide à gauche pendant le défilement des étapes. */}
-        <div className="text-center lg:sticky lg:top-28 lg:col-span-4 lg:self-start lg:text-left">
+        {/* Enveloppe pleine hauteur, seul l'intérieur colle : le haut de la colonne reste
+            aligné sur celui des étapes (audit-design point 6). */}
+        <div className="lg:col-span-4">
+        <div className="text-center lg:sticky lg:top-28 lg:text-left">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent-400">
             Comment ça se passe
           </p>
@@ -36,6 +39,7 @@ export function Process() {
             Quatre étapes, sans zone d&apos;ombre : vous savez toujours ce que nous faisons, et pourquoi.
           </p>
           <div className="mt-8 hidden h-24 w-px bg-gradient-to-b from-brand-400/60 to-transparent lg:block" />
+        </div>
         </div>
 
         <ol className="relative lg:col-span-8">

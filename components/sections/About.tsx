@@ -16,7 +16,7 @@ export function About() {
   return (
     <section id="a-propos" className="relative bg-sand-50 py-12 lg:py-28" aria-labelledby="about-title">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-16">
           <div className="text-center lg:order-2 lg:col-span-7 lg:text-left">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent-500">{about.eyebrow}</p>
             <h2 id="about-title" className="mt-4 text-[clamp(1.8rem,4vw,3.25rem)] leading-[1.1]">

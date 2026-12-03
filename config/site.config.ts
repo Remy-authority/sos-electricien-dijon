@@ -188,28 +188,28 @@ export const siteConfig = {
       icon: 'phone',
       step: '01',
       title: 'Votre appel',
-      desc: "Disjoncteur qui retombe, pièce sans courant, prise noircie : vous décrivez, nous jugeons le risque et donnons les gestes immédiats.",
+      desc: "Vous décrivez la panne, nous jugeons le risque et donnons les premiers gestes.",
       duration: 'Immédiat',
     },
     {
       icon: 'shield',
       step: '02',
       title: 'Mise en sécurité',
-      desc: "Nous isolons le seul circuit en cause : le réfrigérateur et le chauffage continuent de tourner pendant la recherche.",
+      desc: "Seul le circuit en cause est coupé : le reste de la maison garde le courant.",
       duration: 'Dès l\'arrivée',
     },
     {
       icon: 'search',
       step: '03',
       title: 'Recherche et réparation',
-      desc: "Circuit par circuit, nous mesurons et localisons le défaut, puis nous réparons : conducteur abîmé, différentiel fatigué, borne desserrée.",
+      desc: "Circuit par circuit, nous localisons le défaut, puis nous le réparons.",
       duration: 'Jour J',
     },
     {
       icon: 'check',
       step: '04',
       title: 'Contrôle sous tension',
-      desc: "Différentiels testés, circuit vérifié devant vous, puis nous vous disons ce qui reste à surveiller sur l'installation.",
+      desc: "Différentiels testés et circuit vérifié devant vous avant notre départ.",
       duration: 'Avant de partir',
     },
   ],
@@ -230,22 +230,22 @@ export const siteConfig = {
     {
       icon: 'shield',
       title: 'On cherche la cause, pas le bouton',
-      desc: "Un disjoncteur qui saute signale un défaut réel. Le réarmer sans chercher, c'est neutraliser une sécurité qui vient de servir.",
+      desc: "Un disjoncteur qui saute signale un défaut réel : nous le trouvons avant de réarmer.",
     },
     {
       icon: 'clock',
       title: 'Une ligne ouverte 7j/7',
-      desc: "Coupure un dimanche soir, chauffe-eau mort en plein hiver, prise noircie : ces pannes ne choisissent pas leur horaire.",
+      desc: "Une coupure ne choisit pas son horaire : week-ends et jours fériés compris.",
     },
     {
       icon: 'euro',
       title: 'Le prix annoncé avant',
-      desc: "Vous connaissez le prix avant le début. Si le tableau réserve une surprise, vous le savez avant, jamais sur la facture.",
+      desc: "Vous connaissez le prix avant le début, jamais en découvrant la facture.",
     },
     {
       icon: 'star',
       title: 'Un artisan, pas une plateforme',
-      desc: "Vous parlez à l'électricien qui viendra chez vous, pas à une centrale d'appel qui passe votre demande au premier venu.",
+      desc: "Vous parlez à l'électricien qui viendra chez vous, pas à une centrale d'appel.",
     },
   ],
 
@@ -253,7 +253,7 @@ export const siteConfig = {
   homeFaq: [
     {
       q: 'Combien coûte une intervention électrique à Dijon ?',
-      a: "Le prix dépend de la prestation, pas de l'heure de l'appel. Une recherche de panne, un différentiel changé ou un tableau repris ne se facturent pas pareil. Nous annonçons le tarif au téléphone d'après votre description. Nous le confirmons sur place avant de commencer. Rien ne démarre sans votre accord.",
+      a: "Le prix dépend de la prestation, pas de l'heure de l'appel. Nous l'annonçons au téléphone, puis le confirmons sur place avant de commencer.",
     },
     {
       q: 'Intervenez-vous en urgence le soir, le week-end et les jours fériés ?',
