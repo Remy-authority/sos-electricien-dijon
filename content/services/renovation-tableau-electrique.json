@@ -22,7 +22,7 @@
     },
     {
       "heading": "Ce que contient un tableau conforme aujourd'hui",
-      "body": "La norme NF C 15-100 structure le tableau en rangées, chacune protégée par un interrupteur différentiel de type et de calibre adaptés aux circuits qu'elle alimente, et sous lequel se répartissent les disjoncteurs divisionnaires. Le principe : les circuits spécialisés qui reçoivent des appareils de lavage ou de chauffe se retrouvent sous une protection différentielle capable de les supporter, et les circuits sont séparés de manière à ce qu'un défaut dans la buanderie n'éteigne ni la cuisine ni les chambres. Chaque départ est calibré selon la section du conducteur qu'il protège, et non l'inverse : un disjoncteur trop généreux sur un fil trop fin est une erreur classique et dangereuse. S'ajoutent le raccordement à la terre, le parafoudre là où il est requis, et un repérage lisible de chaque circuit. À l'usage, ce qui change surtout pour vous, c'est qu'une coupure devient localisée au lieu de plonger tout le logement dans le noir."
+      "body": "La norme NF C 15-100 structure le tableau en rangées, chacune protégée par un interrupteur différentiel de type et de calibre adaptés aux circuits qu'elle alimente, et sous lequel se répartissent les disjoncteurs divisionnaires. Le principe : les circuits spécialisés qui reçoivent des appareils de lavage ou de chauffe se retrouvent sous une protection différentielle capable de les supporter. Et les circuits sont séparés de manière à ce qu'un défaut dans la buanderie n'éteigne ni la cuisine ni les chambres. Chaque départ est calibré selon la section du conducteur qu'il protège, et non l'inverse : un disjoncteur trop généreux sur un fil trop fin est une erreur classique et dangereuse. S'ajoutent le raccordement à la terre, le parafoudre là où il est requis, et un repérage lisible de chaque circuit. À l'usage, ce qui change surtout pour vous, c'est qu'une coupure devient localisée au lieu de plonger tout le logement dans le noir."
     },
     {
       "heading": "Comment se passe un remplacement de tableau",
@@ -36,7 +36,7 @@
   "faq": [
     {
       "q": "Suis-je obligé de remplacer un tableau ancien qui fonctionne ?",
-      "a": "Aucune obligation générale n'impose de mettre à niveau une installation existante qui fonctionne. Le remplacement devient nécessaire dans trois cas : quand des travaux importants sont menés et déclenchent l'application de la norme en vigueur, quand un diagnostic ou un rapport de contrôle relève des anomalies de sécurité, et quand le logement est mis en location, la décence exigeant une installation qui ne présente pas de risque pour l'occupant. En dehors de cela, c'est un arbitrage entre le coût et le risque, et nous vous donnons notre lecture de l'état réel du vôtre."
+      "a": "Aucune obligation générale n'impose de mettre à niveau une installation existante qui fonctionne. Le remplacement devient nécessaire dans trois cas : quand des travaux importants sont menés et déclenchent l'application de la norme en vigueur, quand un diagnostic ou un rapport de contrôle relève des anomalies de sécurité. Et quand le logement est mis en location, la décence exigeant une installation qui ne présente pas de risque pour l'occupant. En dehors de cela, c'est un arbitrage entre le coût et le risque, et nous vous donnons notre lecture de l'état réel du vôtre."
     },
     {
       "q": "Combien de temps mon logement reste-t-il sans courant ?",
