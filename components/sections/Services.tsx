@@ -18,7 +18,7 @@ export function Services({ services }: { services: Service[] }) {
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent-500">Nos prestations</p>
           <h2 id="prestations-title" className="mt-4 text-[clamp(1.8rem,4vw,3.25rem)] leading-[1.1]">
             Huit interventions,
-            <span className="text-gradient-ink italic"> un seul métier</span>
+            {' '}<span className="text-gradient-ink italic">un seul métier</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl leading-relaxed text-sand-600 lg:text-lg">
             De l&apos;urgence du dimanche soir au tableau à refaire, chaque situation a sa page.
