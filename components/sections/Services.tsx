@@ -21,7 +21,7 @@ export function Services({ services }: { services: Service[] }) {
             <span className="text-gradient-ink italic"> un seul métier</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl leading-relaxed text-sand-600 lg:text-lg">
-            De l&apos;urgence du dimanche soir au tableau à reprendre entièrement, chaque situation a sa page.
+            De l&apos;urgence du dimanche soir au tableau à refaire, chaque situation a sa page.
           </p>
         </div>
 

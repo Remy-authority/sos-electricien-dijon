@@ -50,11 +50,11 @@ export default function HomePage() {
         serre
         fond="bg-sand-50"
         mots={25}
-        subtitle="Prix, urgence, disjoncteur qui saute, mise aux normes : ce qu'on nous demande le plus souvent."
+        subtitle="Prix, urgence, disjoncteur qui saute : ce qu'on nous demande le plus souvent."
       />
       <FormulaireFin
         titre="Décrivez la panne, nous vous rappelons"
-        sousTitre="Trois questions sur votre situation, puis nous vous rappelons avec un tarif et un créneau."
+        sousTitre="Trois questions, puis nous vous rappelons avec un tarif et un créneau."
       />
     </>
   )
