@@ -75,17 +75,19 @@ if (!raw.startsWith('---') || finFrontmatter === -1) {
 let frontmatterBrut = raw.slice(0, finFrontmatter + 4)
 let body = raw.slice(finFrontmatter + 4)
 
-/** Prompt commun : ancrage local + consignes de rendu. */
+/**
+ * Consigne envoyée au modèle d'images (réécrite le 02/01/2027).
+ *
+ * L'ancienne, longue et en français, nommait tableau, artisan, visage et main pour les
+ * interdire : FLUX dessine ce qu'on lui nomme, et presque tous les articles sortaient avec un
+ * boîtier mural et un ouvrier casqué. La scène part donc en anglais, objet en premier, au
+ * positif (`coverSceneEn`, `corpsSceneEn`) ; `coverAlt` et `corpsAlt` restent en français et
+ * servent de textes alternatifs. La doctrine reste dans config/image-style.json.
+ */
 function habillerPrompt(scene) {
   return [
-    `Photographie documentaire professionnelle, réaliste, haute qualité.`,
-    `Sujet : ${scene}`,
-    `Lieu : ${style.contexte}. Décor, matériaux et architecture cohérents avec cette région française.`,
-    `Métier illustré : ${style.metier}.`,
-    `Ambiance : ${style.ambiance}`,
-    `Lumière naturelle, cadrage soigné, profondeur de champ photographique.`,
-    `Ne pas incruster de texte, de filigrane ni de mention en surimpression.`,
-    `Éviter de montrer des personnes en pied ou des visages reconnaissables ; si une main apparaît, une seule main visible, anatomie correcte.`,
+    `Realistic professional photograph. Main subject, clearly visible and centred: ${scene}.`,
+    `${style.cadre_image}`,
   ].join(' ')
 }
 
@@ -266,7 +268,7 @@ async function main() {
     console.log(`  couverture déjà présente, conservée et contrôlée : ${coverRel}`)
   } else {
     // Sans coverAlt, le titre de l'article fait une description de scène acceptable.
-    const sceneCover = fm.coverAlt || fm.title || slug
+    const sceneCover = fm.coverSceneEn || fm.coverAlt || fm.title || slug
     const octets = await genererAvecReprises(habillerPrompt(sceneCover), 'couverture')
     await ecrireJpeg(octets, coverDest)
   }
@@ -298,7 +300,7 @@ async function main() {
     const suite = body.split('\n').slice(cible.index + 1).join(' ').replace(/\s+/g, ' ').trim()
     const extrait = suite.slice(0, 320)
 
-    const scene = `${cible.titre}. Éléments concrets à représenter, tirés du texte : ${extrait}`
+    const scene = fm.corpsSceneEn || `${cible.titre}. Éléments concrets à représenter, tirés du texte : ${extrait}`
     const octets = await genererAvecReprises(habillerPrompt(scene), 'visuel de corps')
 
     // Le visuel suit la convention du site, déduite du chemin de la couverture :
@@ -307,7 +309,7 @@ async function main() {
     const cheminVisuel = coverParArticle ? `/conseils/${slug}/corps-1.jpg` : `/conseils/${slug}-1.jpg`
     await ecrireJpeg(octets, path.join(PUBLIC, cheminVisuel.replace(/^\//, '')))
 
-    const alt = cible.titre.replace(/"/g, '')
+    const alt = (fm.corpsAlt || cible.titre).replace(/"/g, '')
     body = insererVisuel(body, cible.index, `![${alt}](${cheminVisuel})`)
     fs.writeFileSync(articlePath, frontmatterBrut + body)
     console.log(`  visuel inséré après la section « ${cible.titre} »`)

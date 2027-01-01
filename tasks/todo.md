@@ -7,6 +7,7 @@
 ## Stock d'articles rechargé le 01/01/2027 (Docteur M3, Rémy 31/12/2026)
 
 - [x] Data, plan, 67 articles neufs, 27 brouillons repris, refus des images d'avance
+- [ ] 02/01/2027 : regarder les deux photos de l'article du jour (`appareil-electrique-classe-2-double-isolation`), première sortie avec la nouvelle consigne d'images.
 - [ ] Relevé le 29/01/2027 : vues et clics des articles sortis depuis le 01/01, pages refusées par Google (chauffage-appoint)
 - [ ] Recharge suivante à lancer vers le 15/03/2027 (fin du stock le 04/04/2027)
 

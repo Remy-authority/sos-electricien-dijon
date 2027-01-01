@@ -6,6 +6,10 @@
 - Relecture à froid de 8 brouillons (dont 3 anciens) : notes de 6 à 8,5. Tous les défauts corrigés et revérifiés ; les deux graves (batterie qui fume, amiante des vieux accumulateurs) ont été recherchés dans les 86 autres, 1 cas de plus corrigé (local vélo).
 - Doublons : 0 paire d'articles publiés sur la même question, donc 0 fusion ; 0 article de ville.
 
+- En ligne : recharge 439f085 (footprint complet CODE 0 « OK : aucun copier-coller ni paraphrase proche détectés »), publication test 2203e55 : /conseils/cable-chauffant-mise-hors-gel-tuyaux en 200, tableau et encart « Votre projet » affichés, au sitemap. Reste 93 brouillons jusqu'au 04/04/2027.
+- Images du robot hors sujet (boîtier et ouvrier casqué, sur la plupart des articles depuis novembre) : la consigne, longue et en français, nommait tableau, artisan, visage et main. Consigne courte en anglais (`cadre_image`), et trois champs par brouillon : `coverSceneEn`, `corpsSceneEn`, `corpsAlt`. À regarder sur l'article du 02/01. Les deux photos de l'article test restent à refaire (environ 0,05 $, oui de Rémy attendu).
+- Une phrase d'un brouillon d'Annecy trop proche d'un article publié de Dijon : reformulée par le portefeuille (annecy a701d94).
+
 ### Search Console au 30/12/2026
 - 16 mois : 82 clics, 8 741 vues, position 21,9. 90 jours : 71 clics, 7 473 vues, position 20,8. 28 jours : 28 clics, 3 777 vues (le 02/11 : 28 clics, 1 317 vues).
 - 10 requêtes les plus vues (90 j) : coupure electricite dijon 192 vues, position 56,5 ; je-renove-mon-habitat.fr courant câble 117, 10,4 ; batterie-et-chargeur.com énergie à la maison 47, 5,8 ; jadorelebricolage.fr circuit bureau 34, 8,6 ; je-renove-mon-habitat.fr charge câble 30, 10,3 ; marquage disjoncteur 29, 67,2 ; enedis coupure 28, 5,9 ; differentiel type a 27, 42,9 ; différentiel type a 27, 29,3 ; disjoncteur type f 22, 19,0.
