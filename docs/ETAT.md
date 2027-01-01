@@ -7,7 +7,7 @@
 - Doublons : 0 paire d'articles publiés sur la même question, donc 0 fusion ; 0 article de ville.
 
 - En ligne : recharge 439f085 (footprint complet CODE 0 « OK : aucun copier-coller ni paraphrase proche détectés »), publication test 2203e55 : /conseils/cable-chauffant-mise-hors-gel-tuyaux en 200, tableau et encart « Votre projet » affichés, au sitemap. Reste 93 brouillons jusqu'au 04/04/2027.
-- Images du robot hors sujet (boîtier et ouvrier casqué, sur la plupart des articles depuis novembre) : la consigne, longue et en français, nommait tableau, artisan, visage et main. Consigne courte en anglais (`cadre_image`), et trois champs par brouillon : `coverSceneEn`, `corpsSceneEn`, `corpsAlt`. À regarder sur l'article du 02/01. Les deux photos de l'article test restent à refaire (environ 0,05 $, oui de Rémy attendu).
+- Images du robot hors sujet (boîtier et ouvrier casqué, sur la plupart des articles depuis novembre) : la consigne, longue et en français, nommait tableau, artisan, visage et main. Consigne courte en anglais (`cadre_image`), et trois champs par brouillon : `coverSceneEn`, `corpsSceneEn`, `corpsAlt`. À regarder sur l'article du 02/01. Les deux photos de l'article test refaites avec la nouvelle consigne le 02/01 (0,05 $, GO Rémy « ok vas y »), sujet respecté.
 - Une phrase d'un brouillon d'Annecy trop proche d'un article publié de Dijon : reformulée par le portefeuille (annecy a701d94).
 
 ### Search Console au 30/12/2026
