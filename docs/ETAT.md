@@ -3,6 +3,7 @@
 ## 01/01/2027 : stock d'articles rechargé à 13 semaines (Docteur M3, kickoff Rémy 31/12/2026)
 - 94 brouillons (27 repris sur 27, 67 nouveaux), 0 article publié touché, 0 image créée d'avance. Plan : `docs/PLAN-EDITORIAL.md`. Fin prévue : 04/04/2027.
 - `verifier-brouillon.mjs` refuse aussi une image déjà présente (fichier ou texte) ; 12 images de juillet retirées (4 brouillons).
+- Relecture à froid de 8 brouillons (dont 3 anciens) : notes de 6 à 8,5. Tous les défauts corrigés et revérifiés ; les deux graves (batterie qui fume, amiante des vieux accumulateurs) ont été recherchés dans les 86 autres, 1 cas de plus corrigé (local vélo).
 - Doublons : 0 paire d'articles publiés sur la même question, donc 0 fusion ; 0 article de ville.
 
 ### Search Console au 30/12/2026
