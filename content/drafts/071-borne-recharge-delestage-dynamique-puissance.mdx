@@ -1,0 +1,72 @@
+---
+title: "Borne de recharge et délestage : charger sans faire disjoncter"
+seoTitle: "Délestage de borne de recharge : comment ça marche"
+slug: "borne-recharge-delestage-dynamique-puissance"
+description: "Délestage dynamique d'une borne de recharge : comment elle s'adapte au reste de la maison, quel câble vers le Linky, et quand il évite un abonnement plus fort."
+date: "2027-01-07"
+category: "Travaux"
+cover: "/conseils/borne-recharge-delestage-dynamique-puissance.jpg"
+coverAlt: "Borne de recharge blanche fixée au mur d'un garage propre, voiture électrique bleue branchée, porte ouverte sur l'allée"
+relatedServices: ["renovation-tableau-electrique", "mise-aux-normes-nfc15100"]
+faq:
+  - q: "Le délestage ralentit-il beaucoup la charge ?"
+    a: "Surtout en soirée, quand la maison consomme. Dans la nuit, la borne retrouve presque toute sa puissance, et la voiture est prête le matin dans la plupart des usages quotidiens."
+  - q: "Faut-il une connexion internet pour que cela fonctionne ?"
+    a: "Non pour le délestage par câble ou par capteur : la mesure reste dans la maison. Internet sert au suivi et aux réglages depuis le téléphone."
+  - q: "Peut-on l'ajouter à une borne déjà posée ?"
+    a: "Cela dépend du modèle. Certaines bornes reçoivent un module ou une carte, d'autres n'ont pas l'entrée nécessaire. La référence exacte permet de le savoir."
+  - q: "Une prise renforcée peut-elle délester ?"
+    a: "Pas en modulant sa puissance. Elle peut en revanche être commandée par un contacteur ou un délesteur classique, qui la coupe puis la remet en route."
+---
+
+Avec le délestage dynamique, la borne mesure en permanence ce que consomme la maison et adapte la charge de la voiture à la puissance encore disponible. Le four s'allume, elle ralentit ; il s'arrête, elle accélère. Le disjoncteur ne saute pas, et l'on évite souvent de payer un abonnement plus puissant.
+
+## Pourquoi une borne fait-elle disjoncter la maison ?
+
+Une borne courante demande 7,4 kW pendant des heures. Avec un contrat de 9 kVA, il reste à peine de quoi faire tourner un lave-linge et quelques lampes. Ajoutez la plaque de cuisson à 19 h 30 : le compteur coupe.
+
+Voici une soirée ordinaire, toujours avec 9 kVA :
+
+| Heure | Maison | Ce que la borne peut prendre |
+|---|---|---|
+| 19 h 30, repas | 6 kW | 3 kW |
+| 21 h, télévision et lave-vaisselle | 2,5 kW | 6,5 kW |
+| 2 h, ballon d'eau chaude | 2,4 kW | 6,6 kW |
+| 5 h, tout dort | 0,3 kW | 7,4 kW, son maximum |
+
+Sans pilotage, la première ligne provoque la panne. Avec lui, la voiture patiente un peu.
+
+## Comment la borne connaît-elle la consommation ?
+
+Deux techniques se partagent le marché.
+
+**Par le compteur Linky.** Un câble relie la borne à la sortie d'information du compteur. Elle lit la puissance souscrite et la puissance utilisée. Dans son [livre blanc sur le sujet](https://assets.legrand.com/pim/NP-FT-GT/EXB22062_LB_TIC_Bornes_de_recharge_Imprimable_%2807_2023%29.pdf), Legrand indique 30 mètres de câble au maximum pour ses modèles, et précise que la borne s'arrête dix minutes si la puissance devient trop faible, puis réessaie.
+
+**Par un module au tableau.** Un capteur entoure le câble principal et transmet la mesure. On le choisit quand la borne est loin du compteur, ou quand la sortie du Linky sert déjà à autre chose, comme l'explique [IZI by EDF](https://izi-by-edf.fr/blog/borne-de-recharge-avec-delestage).
+
+## Délestage dynamique ou puissance bridée ?
+
+Brider une borne, c'est lui fixer une limite basse une fois pour toutes, par exemple 4 kW. Simple, sans câble supplémentaire, mais la voiture charge lentement même à 4 h du matin quand la maison ne demande rien. Le mode dynamique profite de chaque moment creux.
+
+Le bridage garde son utilité dans deux cas : un petit besoin quotidien, ou un câble existant trop fin pour plus. Pour quelqu'un qui roule 40 km par jour, une [prise renforcée](/conseils/wallbox-ou-prise-renforcee-green-up) fait d'ailleurs parfois l'affaire, sans borne du tout.
+
+## Faut-il quand même augmenter l'abonnement ?
+
+Le délestage ne crée pas de puissance, il répartit celle que vous avez. Faites le total de ce qui reste après les usages incompressibles. Si votre maison chauffe à l'électricité, avec 6 kVA, les nuits de janvier laissent peu de place à la voiture, et une hausse se justifie.
+
+À l'inverse, un couple avec un chauffage au gaz et 9 kVA recharge chaque nuit sans rien changer. Pour situer votre cas, regardez la courbe de consommation d'une semaine froide, entre 22 h et 6 h. Tout se joue dans ces huit heures. Pour le reste de la maison, un [délesteur classique](/conseils/delesteur-electrique-utilite) peut compléter, en mettant le ballon en attente.
+
+## Que prévoir au tableau et sur le trajet ?
+
+- Un circuit réservé à la borne, avec disjoncteur et différentiel adaptés au modèle.
+- De la place pour le module de mesure, s'il y en a un.
+- Un câble de communication tiré en même temps que le câble de puissance, dans sa propre gaine.
+- Un réglage de départ : la puissance souscrite doit être saisie correctement, sinon la borne calcule faux.
+
+L'oubli classique est le troisième. Le garage est fini, la gaine rebouchée, et l'on découvre que le fil vers le Linky manque. Une installation de plus de 3,7 kW est confiée à un professionnel qualifié pour la recharge ; demandez ce document au moment du devis.
+
+## Comment vérifier que le délestage fonctionne ?
+
+L'essai prend cinq minutes. Mettez la voiture en charge, puis allumez le four, la bouilloire et deux plaques. La puissance affichée par la borne doit descendre en quelques secondes, puis remonter quand vous éteignez. Si rien ne bouge, le câble ou le réglage est à revoir avant la première nuit.
+
+Vous envisagez une borne et vous craignez pour votre compteur ? Nous lisons votre consommation, nous regardons la place au tableau et nous chiffrons [les protections et le circuit](/services/renovation-tableau-electrique), avec ou sans hausse de puissance.

@@ -4,6 +4,13 @@
 > `docs/ETAT.md` (section 2). Ici : les tâches des sessions en cours.
 
 
+## Stock d'articles rechargé le 01/01/2027 (Docteur M3, Rémy 31/12/2026)
+
+- [x] Data, plan, 67 articles neufs, 27 brouillons repris, refus des images d'avance
+- [ ] Relevé le 29/01/2027 : vues et clics des articles sortis depuis le 01/01, pages refusées par Google (chauffage-appoint)
+- [ ] Recharge suivante à lancer vers le 15/03/2027 (fin du stock le 04/04/2027)
+
+
 ## 🔧 CHANTIER 03/12/2026 : bloc 1 partout (branche `bloc1-partout`, kickoff Rémy 30/11)
 
 Durée prévue : une journée. Rien sur `main` avant le GO de Rémy. Formulaire INCHANGÉ (LeadForm tel quel, décision 14/11).

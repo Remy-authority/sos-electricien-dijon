@@ -1,5 +1,22 @@
 # ETAT.md — Journal de bord SOS Électricien Dijon
 
+## 01/01/2027 : stock d'articles rechargé à 13 semaines (Docteur M3, kickoff Rémy 31/12/2026)
+- 94 brouillons (27 repris sur 27, 67 nouveaux), 0 article publié touché, 0 image créée d'avance. Plan : `docs/PLAN-EDITORIAL.md`. Fin prévue : 04/04/2027.
+- `verifier-brouillon.mjs` refuse aussi une image déjà présente (fichier ou texte) ; 12 images de juillet retirées (4 brouillons).
+- Doublons : 0 paire d'articles publiés sur la même question, donc 0 fusion ; 0 article de ville.
+
+### Search Console au 30/12/2026
+- 16 mois : 82 clics, 8 741 vues, position 21,9. 90 jours : 71 clics, 7 473 vues, position 20,8. 28 jours : 28 clics, 3 777 vues (le 02/11 : 28 clics, 1 317 vues).
+- 10 requêtes les plus vues (90 j) : coupure electricite dijon 192 vues, position 56,5 ; je-renove-mon-habitat.fr courant câble 117, 10,4 ; batterie-et-chargeur.com énergie à la maison 47, 5,8 ; jadorelebricolage.fr circuit bureau 34, 8,6 ; je-renove-mon-habitat.fr charge câble 30, 10,3 ; marquage disjoncteur 29, 67,2 ; enedis coupure 28, 5,9 ; differentiel type a 27, 42,9 ; différentiel type a 27, 29,3 ; disjoncteur type f 22, 19,0.
+- Vues sans article, désormais couvertes : classe 2 (120 vues), tarif jaune (60), compteur de chantier (20), talon de consommation (14), hotte, portail, compteur qui tourne, délestage de borne.
+- Ce que disent les articles publiés (90 j) :
+  1. Les pannes précises gagnent : différentiel après une tempête 14 clics, box et télévision après coupure 13 clics (1 092 vues, position 6,9).
+  2. Viennent ensuite surtension, prise qui ne tient plus, locataire ou propriétaire : 5 clics chacun.
+  3. Les gestes datés marchent : couper le tableau en vacances, remettre le chauffage, 3 clics chacun.
+  4. Les articles de fin novembre et décembre sont encore presque tous à 0 clic : trop tôt pour juger.
+  5. « coupure electricite dijon » reste loin (56,5) : les gens cherchent Enedis, pas un électricien.
+- Indexation au 01/01 : 124 pages sur 145. Les 21 autres répondent à des questions différentes : ni fusion ni réécriture ; `chauffage-appoint-puissance-sans-disjoncteur` est jugée en double par Google, à revoir au relevé du 29/01.
+
 ## 03/12/2026 : bloc 1 partout et accueil mobile refait (kickoff 30/11, GO Rémy « ok go » le 03/12)
 - En ligne : main 5a2f116 (avance rapide de `bloc1-partout`, article autoblog du 03/12 rattrapé), production READY, curl 200 sur l'accueil, /zones, une prestation, une zone, un article.
 - Fait : bloc 1 photo + formulaire sur les 15 zones et les 8 prestations ; atelier (rue des Vignes, Fontaine-lès-Dijon) ; format #R89 pour les brouillons seulement (`NOUVEAU_FORMAT_DES = 2026-12-04`, lendemain du dernier article publié) ; pied de page mobile en volets ; accueil refait pour le téléphone (20 497 à 10 798 px, carte des 40 km avec 439 communes en vert, persona fictive retirée, rayon 30 à 40 km dans les 15 zones).
